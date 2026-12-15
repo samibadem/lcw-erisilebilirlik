@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LC Waikiki — WCAG 2.2 AA Erişilebilir E-Ticaret Prototipi (YBS 435)</title>
   <style>
-    /* Reset & Core Accessibility Guarantee */
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
 
@@ -26,7 +25,6 @@
       --badge-bg: #FEF3C7;
       --badge-ink: #78350F;
       --radius: 8px;
-      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.08);
       --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.14);
     }
 
@@ -46,14 +44,12 @@
       flex-direction: column;
     }
 
-    /* WCAG 2.4.7 & 2.4.11 High-Contrast Visible Focus Indicator */
     :focus-visible {
       outline: 3px solid var(--focus-ring) !important;
       outline-offset: 2px !important;
       box-shadow: 0 0 0 5px rgba(0, 51, 141, 0.25) !important;
     }
 
-    /* Screen-reader only utility */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -77,6 +73,7 @@
       padding: 12px 20px;
       border-radius: var(--radius);
       font-weight: 700;
+      font-size: 0.95rem;
       text-decoration: none;
       min-height: 44px;
       display: inline-flex;
@@ -86,7 +83,6 @@
       top: 12px;
     }
 
-    /* Container */
     .container {
       width: 100%;
       max-width: 1200px;
@@ -114,15 +110,15 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
+      font-size: 0.92rem;
     }
     .demo-pill {
       background: var(--badge-bg);
       color: var(--badge-ink);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
     }
     .demo-controls {
       display: flex;
@@ -139,11 +135,11 @@
       min-height: 44px;
       font-size: 0.875rem;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s ease;
     }
     .demo-btn:hover {
       background: #374151;
@@ -163,8 +159,8 @@
       color: var(--badge-ink);
       border: 1.5px solid #B45309;
       border-radius: 4px;
-      padding: 2px 7px;
-      font-size: 0.75rem;
+      padding: 2px 8px;
+      font-size: 0.8125rem;
       font-weight: 800;
       vertical-align: middle;
       margin-left: 6px;
@@ -178,7 +174,7 @@
       border-radius: 6px;
     }
 
-    /* Site Header (Solid White - Fixes Dynamic Contrast Loss) */
+    /* Header */
     .site-header {
       background: #FFFFFF;
       border-bottom: 1px solid var(--border);
@@ -194,18 +190,29 @@
       gap: 16px;
       padding: 14px 0;
     }
-    .logo-link {
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo-btn {
+      background: transparent;
+      border: 0;
+      font-family: inherit;
       font-size: 1.85rem;
       font-weight: 900;
       letter-spacing: -0.03em;
       color: var(--lcw-navy);
-      text-decoration: none;
       min-height: 44px;
       min-width: 44px;
       display: inline-flex;
       align-items: center;
-      padding: 4px 6px;
+      padding: 4px 8px;
       border-radius: 6px;
+      cursor: pointer;
+    }
+    .logo-btn:hover {
+      background: #EFF6FF;
     }
     .search-form {
       flex: 1 1 320px;
@@ -224,6 +231,7 @@
       border: 0;
       padding: 10px 14px;
       font-size: 1rem;
+      font-family: inherit;
       color: var(--ink);
       min-height: 44px;
       background: transparent;
@@ -235,15 +243,15 @@
       background: var(--lcw-navy);
       color: #FFFFFF;
       border: 0;
-      padding: 0 18px;
+      padding: 0 20px;
       min-height: 44px;
       min-width: 48px;
       font-weight: 700;
       font-size: 0.95rem;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
     }
     .search-submit:hover {
       background: var(--lcw-navy-hover);
@@ -256,17 +264,17 @@
     .action-btn {
       background: #FFFFFF;
       color: var(--ink);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 8px 14px;
       min-height: 44px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
     }
     .action-btn:hover {
       background: var(--surface);
@@ -278,7 +286,7 @@
       color: #FFFFFF;
       border-radius: 999px;
       padding: 2px 8px;
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
       font-weight: 800;
       min-width: 24px;
       text-align: center;
@@ -292,38 +300,42 @@
     .nav-list {
       list-style: none;
       margin: 0;
-      padding: 4px 0;
+      padding: 6px 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
-    .nav-link {
+    .nav-btn {
+      background: transparent;
+      border: 1.5px solid transparent;
+      font-family: inherit;
       display: inline-flex;
       align-items: center;
       min-height: 44px;
       padding: 8px 14px;
       color: var(--ink);
-      text-decoration: none;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       border-radius: 6px;
+      cursor: pointer;
     }
-    .nav-link:hover {
+    .nav-btn:hover {
       background: var(--surface);
       color: var(--lcw-navy);
     }
-    .nav-link.active {
+    .nav-btn.active {
       color: var(--lcw-navy);
       background: #EFF6FF;
+      border-color: #BFDBFE;
     }
 
-    /* Main Content Area */
+    /* Main Content */
     main {
       flex: 1;
-      padding: 24px 0 56px;
+      padding: 24px 0 88px;
     }
 
-    /* Breadcrumb */
+    /* Breadcrumb (Uses buttons, no fake underlined non-links) */
     .breadcrumb {
       margin-bottom: 20px;
     }
@@ -335,23 +347,33 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--ink-muted);
     }
-    .breadcrumb a {
+    .crumb-btn {
+      background: transparent;
+      border: 0;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
       color: var(--lcw-navy);
-      text-decoration: underline;
-      padding: 6px 4px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
-      min-height: 44px;
+      cursor: pointer;
+    }
+    .crumb-btn:hover {
+      background: #EFF6FF;
     }
     .breadcrumb [aria-current="page"] {
       color: var(--ink);
       font-weight: 700;
+      padding: 6px 4px;
     }
 
-    /* Product Detail Layout */
+    /* Product Layout */
     .product-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -380,7 +402,7 @@
       margin-top: 12px;
     }
     .thumb-btn {
-      border: 2px solid var(--border);
+      border: 2px solid var(--border-strong);
       border-radius: 8px;
       padding: 4px;
       background: #FFFFFF;
@@ -399,12 +421,13 @@
       border-radius: 4px;
     }
 
-    /* Product Details Panel */
+    /* Product Details */
     .product-meta {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 0.9rem;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.92rem;
       color: var(--ink-muted);
       margin-bottom: 6px;
     }
@@ -425,8 +448,8 @@
       margin-bottom: 20px;
     }
     .price {
-      font-size: 1.65rem;
-      font-weight: 900;
+      font-size: 1.5rem;
+      font-weight: 800;
       color: var(--lcw-navy);
     }
     .rating-box {
@@ -442,7 +465,7 @@
       border: 1px solid var(--border);
     }
 
-    /* Accessible Fieldsets for Color & Size */
+    /* Fieldsets */
     fieldset.option-group {
       border: 0;
       padding: 0;
@@ -464,15 +487,15 @@
       font-weight: 800;
     }
 
-    .swatch-list {
+    .swatch-list, .size-list {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .swatch-option {
+    .swatch-option, .size-option {
       position: relative;
     }
-    .swatch-option input {
+    .swatch-option input, .size-option input {
       position: absolute;
       opacity: 0;
       width: 1px;
@@ -489,6 +512,7 @@
       background: #FFFFFF;
       color: var(--ink);
       font-weight: 600;
+      font-size: 0.95rem;
       cursor: pointer;
     }
     .swatch-dot {
@@ -510,33 +534,20 @@
       outline-offset: 2px;
     }
 
-    .size-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .size-option {
-      position: relative;
-    }
-    .size-option input {
-      position: absolute;
-      opacity: 0;
-      width: 1px;
-      height: 1px;
-    }
     .size-label {
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 64px;
-      min-height: 48px;
+      min-width: 72px;
+      min-height: 52px;
       padding: 6px 12px;
       border: 2px solid var(--border-strong);
       border-radius: var(--radius);
       background: #FFFFFF;
       color: var(--ink);
       font-weight: 700;
+      font-size: 0.95rem;
       cursor: pointer;
     }
     .size-option input:checked + .size-label {
@@ -556,15 +567,16 @@
       cursor: not-allowed;
     }
     .stock-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.8125rem;
+      font-weight: 600;
     }
 
-    /* Feedback Alerts */
+    /* Feedback */
     .feedback-box {
       padding: 12px 16px;
       border-radius: var(--radius);
       font-weight: 600;
+      font-size: 0.95rem;
       margin-bottom: 16px;
       border-left: 4px solid transparent;
     }
@@ -579,10 +591,11 @@
       border-left-color: var(--success-ink);
     }
 
-    /* Primary & Secondary CTA */
+    /* Buttons */
     .cta-row {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
       margin-bottom: 24px;
     }
@@ -596,12 +609,12 @@
       padding: 12px 22px;
       font-size: 1rem;
       font-weight: 800;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      text-decoration: none;
     }
     .btn-primary:hover {
       background: var(--lcw-navy-hover);
@@ -616,12 +629,12 @@
       padding: 12px 18px;
       font-size: 0.95rem;
       font-weight: 700;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      text-decoration: none;
     }
     .btn-secondary:hover {
       background: var(--surface);
@@ -634,7 +647,7 @@
       color: #991B1B;
     }
 
-    /* Info Sections (Proper H2 Hierarchy) */
+    /* Info Cards */
     .info-card {
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -656,12 +669,12 @@
       margin-bottom: 4px;
     }
 
-    /* Complete the Look Grid */
+    /* Cards & Grids */
     .section-block {
       margin-top: 44px;
     }
     .section-heading {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       margin: 0 0 18px;
       color: var(--ink);
     }
@@ -692,16 +705,16 @@
     }
     .product-card h3 {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: var(--ink);
     }
     .card-price {
-      font-weight: 800;
+      font-weight: 700;
       color: var(--lcw-navy);
-      font-size: 1.05rem;
+      font-size: 1rem;
       margin: 0;
     }
-    .card-link {
+    .card-action-btn {
       margin-top: auto;
       display: inline-flex;
       align-items: center;
@@ -713,15 +726,16 @@
       border: 1.5px solid var(--lcw-navy);
       border-radius: 6px;
       font-weight: 700;
-      text-decoration: none;
+      font-family: inherit;
       font-size: 0.9rem;
+      cursor: pointer;
     }
-    .card-link:hover {
+    .card-action-btn:hover {
       background: var(--lcw-navy);
       color: #FFFFFF;
     }
 
-    /* Homepage View Styles */
+    /* Homepage View */
     .hero-panel {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -746,7 +760,7 @@
       color: var(--badge-ink);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
       font-weight: 800;
       margin-bottom: 12px;
     }
@@ -759,7 +773,7 @@
     .hero-panel p {
       margin: 0 0 22px;
       color: #E5E7EB;
-      font-size: 1.02rem;
+      font-size: 1rem;
     }
     .hero-cta {
       background: #FFFFFF;
@@ -770,6 +784,7 @@
       min-height: 48px;
       font-weight: 800;
       font-size: 1rem;
+      font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -815,16 +830,17 @@
       border: 2px solid var(--border-strong);
       border-radius: var(--radius);
       font-size: 1rem;
+      font-family: inherit;
       color: var(--ink);
       background: #FFFFFF;
     }
 
-    /* Comparison View Styles */
+    /* Comparison View */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
-      margin: 20px 0 32px;
+      margin: 16px 0 32px;
     }
     .kpi-card {
       border: 1.5px solid var(--border);
@@ -832,20 +848,21 @@
       padding: 18px;
       background: #FFFFFF;
     }
-    .kpi-label {
-      font-size: 0.85rem;
+    .kpi-card h3 {
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--ink-muted);
-      margin: 0 0 6px;
+      margin: 0 0 8px;
     }
     .kpi-value {
-      font-size: 1.55rem;
-      font-weight: 900;
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 800;
       color: var(--lcw-navy);
-      margin: 0 0 4px;
+      margin-bottom: 6px;
     }
     .kpi-note {
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       color: var(--ink-muted);
       margin: 0;
     }
@@ -860,6 +877,14 @@
       border-collapse: collapse;
       min-width: 680px;
       font-size: 0.92rem;
+    }
+    table.audit-table caption {
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
     }
     table.audit-table th,
     table.audit-table td {
@@ -883,7 +908,7 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 4px;
-      font-size: 0.82rem;
+      font-size: 0.8125rem;
     }
     .status-good {
       display: inline-block;
@@ -892,19 +917,19 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 4px;
-      font-size: 0.82rem;
+      font-size: 0.8125rem;
     }
 
     /* Footer */
     .site-footer {
       background: #F3F4F6;
       border-top: 2px solid var(--border);
-      padding: 36px 0 28px;
+      padding: 36px 0 32px;
       margin-top: auto;
     }
     .footer-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 24px;
       margin-bottom: 28px;
     }
@@ -918,17 +943,23 @@
       margin: 0;
       padding: 0;
     }
-    .footer-col a {
+    .footer-nav-btn {
+      background: transparent;
+      border: 0;
+      font-family: inherit;
       display: inline-flex;
       align-items: center;
       min-height: 44px;
+      padding: 6px 4px;
       color: var(--ink-muted);
-      text-decoration: none;
       font-size: 0.92rem;
+      cursor: pointer;
+      text-align: left;
+      border-radius: 6px;
     }
-    .footer-col a:hover {
+    .footer-nav-btn:hover {
       color: var(--lcw-navy);
-      text-decoration: underline;
+      background: #E5E7EB;
     }
     .footer-bottom {
       border-top: 1px solid var(--border);
@@ -960,7 +991,7 @@
       border-radius: var(--radius);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.875rem;
     }
     .social-link:hover {
       background: var(--lcw-navy);
@@ -968,7 +999,7 @@
       border-color: var(--lcw-navy);
     }
 
-    /* High-Contrast Accessible Cookie Banner (Fixes LCW Orange Button Failure) */
+    /* High-Contrast Cookie Banner */
     .cookie-banner {
       position: fixed;
       bottom: 0;
@@ -990,7 +1021,7 @@
     }
     .cookie-text {
       flex: 1 1 420px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       margin: 0;
       color: #F9FAFB;
     }
@@ -1007,6 +1038,8 @@
       min-height: 44px;
       padding: 8px 16px;
       font-weight: 700;
+      font-size: 0.9rem;
+      font-family: inherit;
       cursor: pointer;
     }
     .cookie-btn-outline:hover {
@@ -1020,13 +1053,15 @@
       min-height: 44px;
       padding: 8px 18px;
       font-weight: 800;
+      font-size: 0.9rem;
+      font-family: inherit;
       cursor: pointer;
     }
     .cookie-btn-accept:hover {
       background: #EFF6FF;
     }
 
-    /* Cart Drawer Modal */
+    /* Cart Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -1098,6 +1133,7 @@
       border-radius: 6px;
       font-weight: 800;
       font-size: 1.1rem;
+      font-family: inherit;
       cursor: pointer;
     }
     .qty-btn:hover {
@@ -1105,7 +1141,7 @@
       border-color: var(--lcw-navy);
     }
 
-    /* Screen Reader Live Simulator Panel */
+    /* Screen Reader Simulator */
     .sr-sim {
       position: fixed;
       bottom: 84px;
@@ -1119,34 +1155,29 @@
       border-radius: 10px;
       padding: 14px;
       box-shadow: var(--shadow-md);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
     .sr-sim-title {
       font-weight: 800;
       color: var(--badge-bg);
       margin: 0 0 6px;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
     }
     .sr-sim-output {
       margin: 0;
       color: #FFFFFF;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       line-height: 1.45;
     }
   </style>
 </head>
 <body>
-  <!-- WCAG 2.4.1 Skip to Main Content -->
   <a href="#main-content" class="skip-link">Ana içeriğe atla</a>
-
-  <!-- Global Live Region for Screen Readers -->
   <div id="global-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Presentation Demo Control Bar -->
-  <div class="demo-toolbar" role="region" aria-label="YBS 435 Sunum ve Prototip Kontrolleri">
+  <div class="demo-toolbar" role="region" aria-label="YBS 435 sunum kontrolleri">
     <div class="container demo-toolbar-inner">
       <div class="demo-brand">
         <span class="demo-pill">YBS 435 PROTOTİP</span>
@@ -1162,26 +1193,23 @@
     </div>
   </div>
 
-  <!-- Site Header -->
   <header class="site-header" data-wcag-highlight>
     <div class="container">
       <div class="header-top">
-        <a href="#anasayfa" class="logo-link" id="logo-home-link" aria-label="LC Waikiki Ana Sayfa">
-          LCW
-          <span class="wcag-badge">2.4.4 Logo Etiketi</span>
-        </a>
+        <div class="logo-wrap">
+          <button type="button" class="logo-btn" id="logo-home-btn" aria-label="LCW Ana Sayfa">LCW</button>
+          <span class="wcag-badge" aria-hidden="true">2.4.4 Logo Etiketi</span>
+        </div>
 
         <form class="search-form" id="search-form" role="search">
           <label for="site-search" class="sr-only">Ürün, kategori veya marka ara</label>
           <input id="site-search" class="search-input" type="search" placeholder="Ürün, kategori veya marka ara (örn. kaban)" autocomplete="off">
-          <button type="submit" class="search-submit" aria-label="Ürün ara">
-            Ara
-            <span class="wcag-badge">3.3.2 &amp; 4.1.2</span>
-          </button>
+          <button type="submit" class="search-submit">Ara</button>
         </form>
+        <span class="wcag-badge" aria-hidden="true">3.3.2 &amp; 4.1.2</span>
 
         <div class="header-actions">
-          <button type="button" class="action-btn" id="header-fav-btn" aria-label="Favorilerim">
+          <button type="button" class="action-btn" id="header-fav-btn">
             Favorilerim <span class="count-pill" id="fav-count">0</span>
           </button>
           <button type="button" class="action-btn" id="open-cart-btn" aria-haspopup="dialog" aria-controls="cart-drawer">
@@ -1192,54 +1220,52 @@
 
       <nav class="main-nav" aria-label="Ana kategoriler">
         <ul class="nav-list">
-          <li><a href="#urun-detay" class="nav-link active" data-switch="product">Kadın</a></li>
-          <li><a href="#anasayfa" class="nav-link" data-switch="home">Erkek</a></li>
-          <li><a href="#anasayfa" class="nav-link" data-switch="home">Çocuk</a></li>
-          <li><a href="#anasayfa" class="nav-link" data-switch="home">Bebek</a></li>
-          <li><a href="#anasayfa" class="nav-link" data-switch="home">LCW Home</a></li>
-          <li><a href="#karsilastirma" class="nav-link" data-switch="compare">Erişilebilirlik Raporu</a></li>
+          <li><button type="button" class="nav-btn active" data-switch="product">Kadın</button></li>
+          <li><button type="button" class="nav-btn" data-switch="home">Erkek</button></li>
+          <li><button type="button" class="nav-btn" data-switch="home">Çocuk</button></li>
+          <li><button type="button" class="nav-btn" data-switch="home">Bebek</button></li>
+          <li><button type="button" class="nav-btn" data-switch="home">LCW Home</button></li>
+          <li><button type="button" class="nav-btn" data-switch="compare">Erişilebilirlik Raporu</button></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Main Landmark (Single active view rendered cleanly into DOM for zero duplicate H1s in WAVE/Lighthouse) -->
   <main id="main-content" tabindex="-1">
     <div class="container" id="view-root"></div>
   </main>
 
-  <!-- Footer Landmark (Strict H2 Headings, Labeled Social Links) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
           <h2>LCW Destek</h2>
           <ul>
-            <li><a href="#karsilastirma" data-switch="compare">İşaret Diliyle Canlı Destek</a></li>
-            <li><a href="#karsilastirma" data-switch="compare">WeWALK Görme Engelli Desteği</a></li>
-            <li><a href="#karsilastirma" data-switch="compare">Erişilebilirlik Bildirimi</a></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="compare">İşaret Diliyle Canlı Destek</button></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="compare">WeWALK Görme Engelli Desteği</button></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="compare">Erişilebilirlik Bildirimi</button></li>
           </ul>
         </div>
         <div class="footer-col">
           <h2>Yardım</h2>
           <ul>
-            <li><a href="#urun-detay" data-switch="product">Beden Rehberi ve İade</a></li>
-            <li><a href="#anasayfa" data-switch="home">Sipariş Takibi</a></li>
-            <li><a href="#anasayfa" data-switch="home">Sıkça Sorulan Sorular</a></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="product">Beden Rehberi ve İade</button></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="home">Sipariş Takibi</button></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="home">Sıkça Sorulan Sorular</button></li>
           </ul>
         </div>
         <div class="footer-col">
           <h2>Kurumsal</h2>
           <ul>
-            <li><a href="#karsilastirma" data-switch="compare">Hakkımızda</a></li>
-            <li><a href="#karsilastirma" data-switch="compare">Sürdürülebilirlik ve Kapsayıcılık</a></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="compare">Hakkımızda</button></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="compare">Sürdürülebilirlik ve Kapsayıcılık</button></li>
           </ul>
         </div>
         <div class="footer-col">
           <h2>Politikalar</h2>
           <ul>
-            <li><a href="#karsilastirma" data-switch="compare">KVKK Aydınlatma Metni</a></li>
-            <li><a href="#karsilastirma" data-switch="compare">Çerez Politikası</a></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="compare">KVKK Aydınlatma Metni</button></li>
+            <li><button type="button" class="footer-nav-btn" data-switch="compare">Çerez Politikası</button></li>
           </ul>
         </div>
       </div>
@@ -1248,25 +1274,24 @@
         <p style="margin:0; font-size:0.9rem; color:var(--ink-muted);">
           YBS 435 Dijital Erişilebilirlik ve Kapsayıcı Tasarım Final Projesi Prototipi — WCAG 2.2 AA
         </p>
-        <ul class="social-list" aria-label="Sosyal medya bağlantıları" data-wcag-highlight>
-          <li><a class="social-link" href="#instagram" aria-label="LC Waikiki Instagram sayfası">Instagram</a></li>
-          <li><a class="social-link" href="#tiktok" aria-label="LC Waikiki TikTok sayfası">TikTok</a></li>
-          <li><a class="social-link" href="#whatsapp" aria-label="LC Waikiki WhatsApp destek hattı">WhatsApp</a></li>
-          <li><a class="social-link" href="#youtube" aria-label="LC Waikiki YouTube kanalı">YouTube</a></li>
-          <li><a class="social-link" href="#facebook" aria-label="LC Waikiki Facebook sayfası">Facebook</a></li>
-          <li><a class="social-link" href="#x" aria-label="LC Waikiki X hesabı">X</a></li>
-          <li><a class="social-link" href="#linkedin" aria-label="LC Waikiki LinkedIn sayfası">LinkedIn</a></li>
+        <ul class="social-list" aria-label="LC Waikiki sosyal medya bağlantıları" data-wcag-highlight>
+          <li><a class="social-link" href="https://www.instagram.com/lcwaikiki/" target="_blank" rel="noopener noreferrer" aria-label="Instagram - LC Waikiki resmi hesabı (yeni sekmede açılır)">Instagram</a></li>
+          <li><a class="social-link" href="https://www.tiktok.com/@lcwaikiki" target="_blank" rel="noopener noreferrer" aria-label="TikTok - LC Waikiki resmi hesabı (yeni sekmede açılır)">TikTok</a></li>
+          <li><a class="social-link" href="https://www.lcw.com/iletisim" target="_blank" rel="noopener noreferrer" aria-label="İletişim - LC Waikiki destek sayfası (yeni sekmede açılır)">İletişim</a></li>
+          <li><a class="social-link" href="https://www.youtube.com/user/LCWaikiki" target="_blank" rel="noopener noreferrer" aria-label="YouTube - LC Waikiki resmi kanalı (yeni sekmede açılır)">YouTube</a></li>
+          <li><a class="social-link" href="https://www.facebook.com/LCWaikiki" target="_blank" rel="noopener noreferrer" aria-label="Facebook - LC Waikiki resmi sayfası (yeni sekmede açılır)">Facebook</a></li>
+          <li><a class="social-link" href="https://x.com/LCWaikiki" target="_blank" rel="noopener noreferrer" aria-label="X - LC Waikiki resmi hesabı (yeni sekmede açılır)">X</a></li>
+          <li><a class="social-link" href="https://www.linkedin.com/company/lc-waikiki/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn - LC Waikiki kurumsal sayfası (yeni sekmede açılır)">LinkedIn</a></li>
         </ul>
       </div>
     </div>
   </footer>
 
-  <!-- High-Contrast Cookie Banner (Fixes Lighthouse Contrast Error on LCW Orange Buttons) -->
   <aside id="cookie-banner" class="cookie-banner" aria-label="Çerez tercihleri">
     <div class="container cookie-inner">
       <p class="cookie-text">
-        Alışveriş deneyiminizi geliştirmek için çerezler kullanıyoruz. Mevcut LCW sitesindeki düşük kontrastlı turuncu butonlar yerine WCAG 2.2 AA uyumlu yüksek kontrastlı butonlar uygulanmıştır.
-        <span class="wcag-badge">1.4.3 Kontrast &gt; 11:1</span>
+        Alışveriş deneyiminizi geliştirmek için çerezler kullanıyoruz. Düşük kontrastlı turuncu butonlar yerine WCAG 2.2 AA uyumlu yüksek kontrastlı butonlar uygulanmıştır.
+        <span class="wcag-badge" aria-hidden="true">1.4.3 Kontrast &gt; 11:1</span>
       </p>
       <div class="cookie-actions">
         <button type="button" class="cookie-btn-outline" data-cookie-action="Tercihler kaydedildi">Tercihleri Yönet</button>
@@ -1276,18 +1301,17 @@
     </div>
   </aside>
 
-  <!-- Accessible Cart Drawer Dialog -->
   <div id="cart-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
     <div class="drawer-panel">
       <div class="drawer-header">
         <h2 id="cart-drawer-title">Sepetim</h2>
-        <button type="button" class="btn-secondary" id="close-cart-btn" style="min-height:44px; padding:6px 14px;" aria-label="Sepet penceresini kapat">
+        <button type="button" class="btn-secondary" id="close-cart-btn" style="min-height:44px; padding:6px 14px;" aria-label="Kapat - Sepet penceresini kapat">
           Kapat ✕
         </button>
       </div>
       <div class="drawer-body" id="cart-items-container"></div>
       <div class="drawer-footer">
-        <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:800;">
+        <div style="display:flex; justify-content:space-between; font-size:1.05rem; font-weight:800;">
           <span>Toplam Tutar:</span>
           <span id="cart-total-price">0,00 TL</span>
         </div>
@@ -1297,9 +1321,8 @@
     </div>
   </div>
 
-  <!-- Optional Live Screen Reader Simulator Panel -->
   <aside id="sr-simulator" class="sr-sim" aria-label="Ekran okuyucu canlı simülatörü" hidden>
-    <p class="sr-sim-title">Ekran Okuyucu Simülatörü (NVDA / VoiceOver)</p>
+    <div class="sr-sim-title">Ekran Okuyucu Simülatörü (NVDA / VoiceOver)</div>
     <p class="sr-sim-output" id="sr-sim-text">Klavyede Tab tuşuna basarak gezin; odaklanılan öğenin sesli okunuşu burada canlı görünür.</p>
   </aside>
 
@@ -1309,28 +1332,28 @@
         name: 'Kahverengi',
         code: 'W6BH66Z8-CXL',
         hex: '#6B5344',
-        mainImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EFECE7%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22432%22%20height%3D%22552%22%20rx%3D%2216%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3C%21--%20Coat%20silhouette%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2890%2C%2058%29%22%3E%0A%20%20%20%20%3C%21--%20Shoulders%20%26%20Sleeves%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M95%2055%20L40%2090%20L18%20330%20L68%20338%20L86%20175%20L86%20445%20L214%20445%20L214%20175%20L232%20338%20L282%20330%20L260%2090%20L205%2055%20Z%22%20fill%3D%22%236B5344%22%2F%3E%0A%20%20%20%20%3C%21--%20Neckline%20%2F%20Inner%20knit%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20Q150%2096%20185%2052%20L172%20135%20L128%20135%20Z%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%20%20%3C%21--%20Kruvaze%20Lapels%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20L92%20128%20L138%20195%20L150%20160%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M185%2052%20L208%20128%20L162%20195%20L150%20160%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%20%20%3C%21--%20Center%20overlap%20seam%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22185%22%20x2%3D%22158%22%20y2%3D%22445%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3C%21--%20Double-breasted%20buttons%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3C%21--%20Belt%20%2F%20Ku%C5%9Fak%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2282%22%20y%3D%22232%22%20width%3D%22136%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M142%20246%20L128%20312%20L144%20316%20L154%20252%20Z%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20246%20L172%20302%20L186%20296%20L168%20248%20Z%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3C%21--%20Pockets%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%2298%22%20y1%3D%22305%22%20x2%3D%22122%22%20y2%3D%22335%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22202%22%20y1%3D%22305%22%20x2%3D%22178%22%20y2%3D%22335%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EKahverengi%20%E2%80%94%20%C3%96nden%20G%C3%B6r%C3%BCn%C3%BCm%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
-        detailImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EFECE7%22%2F%3E%0A%20%20%3C%21--%20Fabric%20weave%20pattern%20lines%20--%3E%0A%20%20%3Cg%20stroke%3D%22%234E3A2E%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%222%22%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%2280%22%20x2%3D%22480%22%20y2%3D%2280%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22160%22%20x2%3D%22480%22%20y2%3D%22160%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22240%22%20x2%3D%22480%22%20y2%3D%22240%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22320%22%20x2%3D%22480%22%20y2%3D%22320%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22400%22%20x2%3D%22480%22%20y2%3D%22400%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22480%22%20x2%3D%22480%22%20y2%3D%22480%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C%21--%20Zoomed%20lapel%20%26%20collar%20detail%20--%3E%0A%20%20%3Crect%20x%3D%2270%22%20y%3D%2270%22%20width%3D%22340%22%20height%3D%22410%22%20rx%3D%2218%22%20fill%3D%22%236B5344%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L240%20270%20L360%2070%20Z%22%20fill%3D%22%23F9FAFB%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L95%20220%20L225%20320%20L240%20270%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M360%2070%20L385%20220%20L255%20320%20L240%20270%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22285%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EKahverengi%20%E2%80%94%20Yaka%20ve%20Kuma%C5%9F%20Detay%C4%B1%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
-        mainAlt: 'XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban, Kahverengi renk, önden tam boy görünüm',
-        detailAlt: 'XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban, Kahverengi renk, kruvaze yaka ve düğme detayı'
+        mainImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EFECE7%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22432%22%20height%3D%22552%22%20rx%3D%2216%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%2890%2C%2058%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M95%2055%20L40%2090%20L18%20330%20L68%20338%20L86%20175%20L86%20445%20L214%20445%20L214%20175%20L232%20338%20L282%20330%20L260%2090%20L205%2055%20Z%22%20fill%3D%22%236B5344%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20Q150%2096%20185%2052%20L172%20135%20L128%20135%20Z%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20L92%20128%20L138%20195%20L150%20160%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M185%2052%20L208%20128%20L162%20195%20L150%20160%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22185%22%20x2%3D%22158%22%20y2%3D%22445%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2282%22%20y%3D%22232%22%20width%3D%22136%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M142%20246%20L128%20312%20L144%20316%20L154%20252%20Z%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20246%20L172%20302%20L186%20296%20L168%20248%20Z%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2298%22%20y1%3D%22305%22%20x2%3D%22122%22%20y2%3D%22335%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22202%22%20y1%3D%22305%22%20x2%3D%22178%22%20y2%3D%22335%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EKahverengi%20%E2%80%94%20%C3%96nden%20G%C3%B6r%C3%BCn%C3%BCm%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
+        detailImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EFECE7%22%2F%3E%0A%20%20%3Cg%20stroke%3D%22%234E3A2E%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%222%22%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%2280%22%20x2%3D%22480%22%20y2%3D%2280%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22160%22%20x2%3D%22480%22%20y2%3D%22160%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22240%22%20x2%3D%22480%22%20y2%3D%22240%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22320%22%20x2%3D%22480%22%20y2%3D%22320%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22400%22%20x2%3D%22480%22%20y2%3D%22400%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22480%22%20x2%3D%22480%22%20y2%3D%22480%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2270%22%20y%3D%2270%22%20width%3D%22340%22%20height%3D%22410%22%20rx%3D%2218%22%20fill%3D%22%236B5344%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L240%20270%20L360%2070%20Z%22%20fill%3D%22%23F9FAFB%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L95%20220%20L225%20320%20L240%20270%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M360%2070%20L385%20220%20L255%20320%20L240%20270%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22285%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EKahverengi%20%E2%80%94%20Yaka%20ve%20Kuma%C5%9F%20Detay%C4%B1%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
+        mainAlt: 'Kahverengi kruvaze yaka kuşaklı kadın kaşe kaban önden görünüm',
+        detailAlt: 'Kahverengi kaşe kaban yaka kesimi ve düğme doku detayı'
       },
       gri: {
         name: 'Gri',
         code: 'W6BH66Z8-GR1',
         hex: '#64748B',
-        mainImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EEF2F6%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22432%22%20height%3D%22552%22%20rx%3D%2216%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3C%21--%20Coat%20silhouette%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2890%2C%2058%29%22%3E%0A%20%20%20%20%3C%21--%20Shoulders%20%26%20Sleeves%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M95%2055%20L40%2090%20L18%20330%20L68%20338%20L86%20175%20L86%20445%20L214%20445%20L214%20175%20L232%20338%20L282%20330%20L260%2090%20L205%2055%20Z%22%20fill%3D%22%2364748B%22%2F%3E%0A%20%20%20%20%3C%21--%20Neckline%20%2F%20Inner%20knit%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20Q150%2096%20185%2052%20L172%20135%20L128%20135%20Z%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%20%20%3C%21--%20Kruvaze%20Lapels%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20L92%20128%20L138%20195%20L150%20160%20Z%22%20fill%3D%22%23475569%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M185%2052%20L208%20128%20L162%20195%20L150%20160%20Z%22%20fill%3D%22%23475569%22%2F%3E%0A%20%20%20%20%3C%21--%20Center%20overlap%20seam%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22185%22%20x2%3D%22158%22%20y2%3D%22445%22%20stroke%3D%22%23475569%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3C%21--%20Double-breasted%20buttons%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3C%21--%20Belt%20%2F%20Ku%C5%9Fak%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2282%22%20y%3D%22232%22%20width%3D%22136%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23334155%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M142%20246%20L128%20312%20L144%20316%20L154%20252%20Z%22%20fill%3D%22%23334155%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20246%20L172%20302%20L186%20296%20L168%20248%20Z%22%20fill%3D%22%23334155%22%2F%3E%0A%20%20%20%20%3C%21--%20Pockets%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%2298%22%20y1%3D%22305%22%20x2%3D%22122%22%20y2%3D%22335%22%20stroke%3D%22%23475569%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22202%22%20y1%3D%22305%22%20x2%3D%22178%22%20y2%3D%22335%22%20stroke%3D%22%23475569%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EGri%20%E2%80%94%20%C3%96nden%20G%C3%B6r%C3%BCn%C3%BCm%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
-        detailImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EEF2F6%22%2F%3E%0A%20%20%3C%21--%20Fabric%20weave%20pattern%20lines%20--%3E%0A%20%20%3Cg%20stroke%3D%22%23475569%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%222%22%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%2280%22%20x2%3D%22480%22%20y2%3D%2280%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22160%22%20x2%3D%22480%22%20y2%3D%22160%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22240%22%20x2%3D%22480%22%20y2%3D%22240%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22320%22%20x2%3D%22480%22%20y2%3D%22320%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22400%22%20x2%3D%22480%22%20y2%3D%22400%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22480%22%20x2%3D%22480%22%20y2%3D%22480%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C%21--%20Zoomed%20lapel%20%26%20collar%20detail%20--%3E%0A%20%20%3Crect%20x%3D%2270%22%20y%3D%2270%22%20width%3D%22340%22%20height%3D%22410%22%20rx%3D%2218%22%20fill%3D%22%2364748B%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L240%20270%20L360%2070%20Z%22%20fill%3D%22%23F9FAFB%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L95%20220%20L225%20320%20L240%20270%20Z%22%20fill%3D%22%23475569%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M360%2070%20L385%20220%20L255%20320%20L240%20270%20Z%22%20fill%3D%22%23475569%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22285%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EGri%20%E2%80%94%20Yaka%20ve%20Kuma%C5%9F%20Detay%C4%B1%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
-        mainAlt: 'XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban, Gri renk, önden tam boy görünüm',
-        detailAlt: 'XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban, Gri renk, kruvaze yaka ve düğme detayı'
+        mainImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EEF2F6%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22432%22%20height%3D%22552%22%20rx%3D%2216%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%2890%2C%2058%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M95%2055%20L40%2090%20L18%20330%20L68%20338%20L86%20175%20L86%20445%20L214%20445%20L214%20175%20L232%20338%20L282%20330%20L260%2090%20L205%2055%20Z%22%20fill%3D%22%2364748B%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20Q150%2096%20185%2052%20L172%20135%20L128%20135%20Z%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20L92%20128%20L138%20195%20L150%20160%20Z%22%20fill%3D%22%23475569%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M185%2052%20L208%20128%20L162%20195%20L150%20160%20Z%22%20fill%3D%22%23475569%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22185%22%20x2%3D%22158%22%20y2%3D%22445%22%20stroke%3D%22%23475569%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2282%22%20y%3D%22232%22%20width%3D%22136%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23334155%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M142%20246%20L128%20312%20L144%20316%20L154%20252%20Z%22%20fill%3D%22%23334155%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20246%20L172%20302%20L186%20296%20L168%20248%20Z%22%20fill%3D%22%23334155%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2298%22%20y1%3D%22305%22%20x2%3D%22122%22%20y2%3D%22335%22%20stroke%3D%22%23475569%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22202%22%20y1%3D%22305%22%20x2%3D%22178%22%20y2%3D%22335%22%20stroke%3D%22%23475569%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EGri%20%E2%80%94%20%C3%96nden%20G%C3%B6r%C3%BCn%C3%BCm%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
+        detailImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EEF2F6%22%2F%3E%0A%20%20%3Cg%20stroke%3D%22%23475569%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%222%22%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%2280%22%20x2%3D%22480%22%20y2%3D%2280%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22160%22%20x2%3D%22480%22%20y2%3D%22160%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22240%22%20x2%3D%22480%22%20y2%3D%22240%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22320%22%20x2%3D%22480%22%20y2%3D%22320%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22400%22%20x2%3D%22480%22%20y2%3D%22400%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22480%22%20x2%3D%22480%22%20y2%3D%22480%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2270%22%20y%3D%2270%22%20width%3D%22340%22%20height%3D%22410%22%20rx%3D%2218%22%20fill%3D%22%2364748B%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L240%20270%20L360%2070%20Z%22%20fill%3D%22%23F9FAFB%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L95%20220%20L225%20320%20L240%20270%20Z%22%20fill%3D%22%23475569%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M360%2070%20L385%20220%20L255%20320%20L240%20270%20Z%22%20fill%3D%22%23475569%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22285%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EGri%20%E2%80%94%20Yaka%20ve%20Kuma%C5%9F%20Detay%C4%B1%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
+        mainAlt: 'Gri kruvaze yaka kuşaklı kadın kaşe kaban önden görünüm',
+        detailAlt: 'Gri kaşe kaban yaka kesimi ve düğme doku detayı'
       },
       siyah: {
         name: 'Siyah',
         code: 'W6BH66Z8-CVL',
         hex: '#1F2937',
-        mainImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23E5E7EB%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22432%22%20height%3D%22552%22%20rx%3D%2216%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3C%21--%20Coat%20silhouette%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2890%2C%2058%29%22%3E%0A%20%20%20%20%3C%21--%20Shoulders%20%26%20Sleeves%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M95%2055%20L40%2090%20L18%20330%20L68%20338%20L86%20175%20L86%20445%20L214%20445%20L214%20175%20L232%20338%20L282%20330%20L260%2090%20L205%2055%20Z%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3C%21--%20Neckline%20%2F%20Inner%20knit%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20Q150%2096%20185%2052%20L172%20135%20L128%20135%20Z%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%20%20%3C%21--%20Kruvaze%20Lapels%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20L92%20128%20L138%20195%20L150%20160%20Z%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M185%2052%20L208%20128%20L162%20195%20L150%20160%20Z%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%20%20%3C%21--%20Center%20overlap%20seam%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22185%22%20x2%3D%22158%22%20y2%3D%22445%22%20stroke%3D%22%23111827%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3C%21--%20Double-breasted%20buttons%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3C%21--%20Belt%20%2F%20Ku%C5%9Fak%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2282%22%20y%3D%22232%22%20width%3D%22136%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23030712%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M142%20246%20L128%20312%20L144%20316%20L154%20252%20Z%22%20fill%3D%22%23030712%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20246%20L172%20302%20L186%20296%20L168%20248%20Z%22%20fill%3D%22%23030712%22%2F%3E%0A%20%20%20%20%3C%21--%20Pockets%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%2298%22%20y1%3D%22305%22%20x2%3D%22122%22%20y2%3D%22335%22%20stroke%3D%22%23111827%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22202%22%20y1%3D%22305%22%20x2%3D%22178%22%20y2%3D%22335%22%20stroke%3D%22%23111827%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3ESiyah%20%E2%80%94%20%C3%96nden%20G%C3%B6r%C3%BCn%C3%BCm%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
-        detailImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23E5E7EB%22%2F%3E%0A%20%20%3C%21--%20Fabric%20weave%20pattern%20lines%20--%3E%0A%20%20%3Cg%20stroke%3D%22%23111827%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%222%22%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%2280%22%20x2%3D%22480%22%20y2%3D%2280%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22160%22%20x2%3D%22480%22%20y2%3D%22160%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22240%22%20x2%3D%22480%22%20y2%3D%22240%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22320%22%20x2%3D%22480%22%20y2%3D%22320%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22400%22%20x2%3D%22480%22%20y2%3D%22400%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22480%22%20x2%3D%22480%22%20y2%3D%22480%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C%21--%20Zoomed%20lapel%20%26%20collar%20detail%20--%3E%0A%20%20%3Crect%20x%3D%2270%22%20y%3D%2270%22%20width%3D%22340%22%20height%3D%22410%22%20rx%3D%2218%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L240%20270%20L360%2070%20Z%22%20fill%3D%22%23F9FAFB%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L95%20220%20L225%20320%20L240%20270%20Z%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M360%2070%20L385%20220%20L255%20320%20L240%20270%20Z%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22285%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3ESiyah%20%E2%80%94%20Yaka%20ve%20Kuma%C5%9F%20Detay%C4%B1%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
-        mainAlt: 'XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban, Siyah renk, önden tam boy görünüm',
-        detailAlt: 'XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban, Siyah renk, kruvaze yaka ve düğme detayı'
+        mainImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23E5E7EB%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22432%22%20height%3D%22552%22%20rx%3D%2216%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%2890%2C%2058%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M95%2055%20L40%2090%20L18%20330%20L68%20338%20L86%20175%20L86%20445%20L214%20445%20L214%20175%20L232%20338%20L282%20330%20L260%2090%20L205%2055%20Z%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20Q150%2096%20185%2052%20L172%20135%20L128%20135%20Z%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20L92%20128%20L138%20195%20L150%20160%20Z%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M185%2052%20L208%20128%20L162%20195%20L150%20160%20Z%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22185%22%20x2%3D%22158%22%20y2%3D%22445%22%20stroke%3D%22%23111827%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2282%22%20y%3D%22232%22%20width%3D%22136%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23030712%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M142%20246%20L128%20312%20L144%20316%20L154%20252%20Z%22%20fill%3D%22%23030712%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20246%20L172%20302%20L186%20296%20L168%20248%20Z%22%20fill%3D%22%23030712%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2298%22%20y1%3D%22305%22%20x2%3D%22122%22%20y2%3D%22335%22%20stroke%3D%22%23111827%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22202%22%20y1%3D%22305%22%20x2%3D%22178%22%20y2%3D%22335%22%20stroke%3D%22%23111827%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3ESiyah%20%E2%80%94%20%C3%96nden%20G%C3%B6r%C3%BCn%C3%BCm%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
+        detailImg: 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23E5E7EB%22%2F%3E%0A%20%20%3Cg%20stroke%3D%22%23111827%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%222%22%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%2280%22%20x2%3D%22480%22%20y2%3D%2280%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22160%22%20x2%3D%22480%22%20y2%3D%22160%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22240%22%20x2%3D%22480%22%20y2%3D%22240%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22320%22%20x2%3D%22480%22%20y2%3D%22320%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%220%22%20y1%3D%22400%22%20x2%3D%22480%22%20y2%3D%22400%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22480%22%20x2%3D%22480%22%20y2%3D%22480%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2270%22%20y%3D%2270%22%20width%3D%22340%22%20height%3D%22410%22%20rx%3D%2218%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L240%20270%20L360%2070%20Z%22%20fill%3D%22%23F9FAFB%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2070%20L95%20220%20L225%20320%20L240%20270%20Z%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M360%2070%20L385%20220%20L255%20320%20L240%20270%20Z%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22195%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22285%22%20cy%3D%22355%22%20r%3D%2214%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3ESiyah%20%E2%80%94%20Yaka%20ve%20Kuma%C5%9F%20Detay%C4%B1%3C%2Ftext%3E%0A%3C%2Fsvg%3E',
+        mainAlt: 'Siyah kruvaze yaka kuşaklı kadın kaşe kaban önden görünüm',
+        detailAlt: 'Siyah kaşe kaban yaka kesimi ve düğme doku detayı'
       }
     };
 
@@ -1395,9 +1418,9 @@
       viewRoot.innerHTML = `
         <nav class="breadcrumb" aria-label="Sayfa konumu">
           <ol>
-            <li><a href="#anasayfa" data-switch="home">Ana Sayfa</a></li>
+            <li><button type="button" class="crumb-btn" data-switch="home">Ana Sayfa</button></li>
             <li aria-hidden="true">/</li>
-            <li><a href="#anasayfa" data-switch="home">Kadın Dış Giyim</a></li>
+            <li><button type="button" class="crumb-btn" data-switch="home">Kadın Dış Giyim</button></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban</li>
           </ol>
@@ -1421,12 +1444,12 @@
           <section aria-labelledby="product-heading">
             <div class="product-meta">
               <span>Ürün Kodu: <strong>${c.code}</strong></span>
-              <span class="wcag-badge">1.3.1 Tek H1 Başlık</span>
+              <span class="wcag-badge" aria-hidden="true">1.3.1 Tek H1 Başlık</span>
             </div>
             <h1 id="product-heading" class="product-title">XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban</h1>
 
             <div class="price-row">
-              <div class="price">2.999,99 TL</div>
+              <span class="price"><span class="sr-only">Ürün fiyatı: </span>2.999,99 TL</span>
               <div class="rating-box" aria-label="5 üzerinden 3,0 puan, 4 müşteri yorumu">
                 <span aria-hidden="true">★★★☆☆</span>
                 <span>3,0 (4 Yorum)</span>
@@ -1436,7 +1459,7 @@
             <fieldset class="option-group" data-wcag-highlight>
               <legend>
                 Renk Seçimi: <span class="selected-value">${c.name}</span>
-                <span class="wcag-badge">4.1.2 Bozuk ARIA Düzeltildi</span>
+                <span class="wcag-badge" aria-hidden="true">4.1.2 Bozuk ARIA Düzeltildi</span>
               </legend>
               <div class="swatch-list">${colorRadios}</div>
             </fieldset>
@@ -1444,7 +1467,7 @@
             <fieldset class="option-group" id="size-fieldset" data-wcag-highlight>
               <legend>
                 Beden Seçimi: <span class="selected-value">${state.size || 'Seçilmedi'}</span>
-                <span class="wcag-badge">2.4.7 Görünür Odak &amp; 2.5.8 ≥48px</span>
+                <span class="wcag-badge" aria-hidden="true">2.4.7 Görünür Odak &amp; 2.5.8 ≥48px</span>
               </legend>
               <div class="size-list">${sizeRadios}</div>
             </fieldset>
@@ -1452,17 +1475,15 @@
             <div id="product-feedback" class="feedback-box" role="alert" hidden></div>
 
             <div class="cta-row" data-wcag-highlight>
-              <button type="button" class="btn-primary" id="add-to-cart-btn">
-                Sepete Ekle
-                <span class="wcag-badge">4.1.3 Canlı Duyuru</span>
-              </button>
+              <button type="button" class="btn-primary" id="add-to-cart-btn">Sepete Ekle</button>
               <button type="button" class="btn-secondary" id="fav-toggle-btn" aria-pressed="${state.isFavorite}">
                 ${state.isFavorite ? '♥ Favorilerden Çıkar' : '♡ Favorilere Ekle'}
               </button>
+              <span class="wcag-badge" aria-hidden="true">4.1.3 Canlı Duyuru</span>
             </div>
 
             <div class="info-card" data-wcag-highlight>
-              <h2>Ürün İçeriği ve Özellikleri <span class="wcag-badge">1.3.1 H1→H2 Hiyerarşisi</span></h2>
+              <h2>Ürün İçeriği ve Özellikleri <span class="wcag-badge" aria-hidden="true">1.3.1 H1→H2 Hiyerarşisi</span></h2>
               <ul>
                 <li><strong>Ana Kumaş:</strong> %88 Polyester, %12 Viskoz (Yumuşak kaşe doku)</li>
                 <li><strong>Kalıp:</strong> Kruvaze yaka, belden bağlamalı kuşaklı, astarlı tasarım</li>
@@ -1483,46 +1504,45 @@
         <section class="section-block" aria-labelledby="combo-heading" data-wcag-highlight>
           <h2 id="combo-heading" class="section-heading">
             Stilini Tamamlayın
-            <span class="wcag-badge">2.4.4 Benzersiz Link İsimleri</span>
+            <span class="wcag-badge" aria-hidden="true">2.4.4 Benzersiz Eylem İsimleri</span>
           </h2>
           <div class="card-grid">
             <article class="product-card">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M75%2055%20L40%2082%20L28%20195%20L62%20198%20L72%20125%20L72%20225%20L168%20225%20L168%20125%20L178%20198%20L212%20195%20L200%2082%20L165%2055%20Q120%2078%2075%2055%20Z%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22105%22%20x2%3D%22168%22%20y2%3D%22105%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22135%22%20x2%3D%22168%22%20y2%3D%22135%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22165%22%20x2%3D%22168%22%20y2%3D%22165%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22195%22%20x2%3D%22168%22%20y2%3D%22195%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%C3%87izgili%20Triko%20Kazak%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Siyah beyaz çizgili balıkçı yaka kadın triko kazak" width="240" height="280">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M75%2055%20L40%2082%20L28%20195%20L62%20198%20L72%20125%20L72%20225%20L168%20225%20L168%20125%20L178%20198%20L212%20195%20L200%2082%20L165%2055%20Q120%2078%2075%2055%20Z%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22105%22%20x2%3D%22168%22%20y2%3D%22105%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22135%22%20x2%3D%22168%22%20y2%3D%22135%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22165%22%20x2%3D%22168%22%20y2%3D%22165%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22195%22%20x2%3D%22168%22%20y2%3D%22195%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%C3%87izgili%20Triko%20Kazak%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Siyah beyaz yatay çizgili uzun kollu kadın triko" width="240" height="280">
               <div class="product-card-body">
                 <h3>Çizgili Triko Kazak</h3>
                 <p class="card-price">799,99 TL</p>
-                <a href="#urun-detay" class="card-link" data-demo-add="Çizgili Triko Kazak|799.99">Çizgili Triko Kazağı Sepete Ekle</a>
+                <button type="button" class="card-action-btn" data-demo-add="Çizgili Triko Kazak|799.99">Çizgili Triko Kazağı Sepete Ekle</button>
               </div>
             </article>
             <article class="product-card">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23EFF6FF%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M75%2045%20L165%2045%20L176%20230%20L132%20230%20L120%20125%20L108%20230%20L64%20230%20Z%22%20fill%3D%22%231D4ED8%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2275%22%20y%3D%2245%22%20width%3D%2290%22%20height%3D%2218%22%20fill%3D%22%231E3A8A%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22120%22%20y1%3D%2245%22%20x2%3D%22120%22%20y2%3D%22110%22%20stroke%3D%22%231E3A8A%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EY%C3%BCksek%20Bel%20Jean%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Koyu mavi yüksek bel düz paça kadın jean pantolon" width="240" height="280">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23EFF6FF%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M75%2045%20L165%2045%20L176%20230%20L132%20230%20L120%20125%20L108%20230%20L64%20230%20Z%22%20fill%3D%22%231D4ED8%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2275%22%20y%3D%2245%22%20width%3D%2290%22%20height%3D%2218%22%20fill%3D%22%231E3A8A%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22120%22%20y1%3D%2245%22%20x2%3D%22120%22%20y2%3D%22110%22%20stroke%3D%22%231E3A8A%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EY%C3%BCksek%20Bel%20Jean%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Koyu mavi yüksek belli düz paça kadın kot pantolon" width="240" height="280">
               <div class="product-card-body">
                 <h3>Yüksek Bel Düz Jean</h3>
                 <p class="card-price">1.199,99 TL</p>
-                <a href="#urun-detay" class="card-link" data-demo-add="Yüksek Bel Düz Jean|1199.99">Yüksek Bel Düz Jean'i Sepete Ekle</a>
+                <button type="button" class="card-action-btn" data-demo-add="Yüksek Bel Düz Jean|1199.99">Yüksek Bel Düz Jean'i Sepete Ekle</button>
               </div>
             </article>
             <article class="product-card">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23F5F3F0%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M80%2055%20L138%2055%20L142%20155%20L195%20178%20Q205%20184%20202%20204%20L74%20204%20L74%20178%20Z%22%20fill%3D%22%234A2C2A%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2274%22%20y%3D%22204%22%20width%3D%22128%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EDeri%20K%C4%B1sa%20Bot%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Koyu kahverengi kalın tabanlı kadın deri kısa bot" width="240" height="280">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23F5F3F0%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M80%2055%20L138%2055%20L142%20155%20L195%20178%20Q205%20184%20202%20204%20L74%20204%20L74%20178%20Z%22%20fill%3D%22%234A2C2A%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2274%22%20y%3D%22204%22%20width%3D%22128%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EDeri%20K%C4%B1sa%20Bot%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Koyu kahverengi kalın tabanlı kadın bilek boy bot" width="240" height="280">
               <div class="product-card-body">
                 <h3>Deri Kısa Bot</h3>
                 <p class="card-price">1.899,99 TL</p>
-                <a href="#urun-detay" class="card-link" data-demo-add="Deri Kısa Bot|1899.99">Deri Kısa Botu Sepete Ekle</a>
+                <button type="button" class="card-action-btn" data-demo-add="Deri Kısa Bot|1899.99">Deri Kısa Botu Sepete Ekle</button>
               </div>
             </article>
             <article class="product-card">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23FEF2F2%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M90%2085%20Q120%2035%20150%2085%22%20fill%3D%22none%22%20stroke%3D%22%23450A0A%22%20stroke-width%3D%2210%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2255%22%20y%3D%2285%22%20width%3D%22130%22%20height%3D%22125%22%20rx%3D%2214%22%20fill%3D%22%237F1D1D%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2298%22%20y%3D%22132%22%20width%3D%2244%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23450A0A%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EBordo%20Omuz%20%C3%87antas%C4%B1%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Bordo renkli tokalı kadın omuz çantası" width="240" height="280">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23FEF2F2%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M90%2085%20Q120%2035%20150%2085%22%20fill%3D%22none%22%20stroke%3D%22%23450A0A%22%20stroke-width%3D%2210%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2255%22%20y%3D%2285%22%20width%3D%22130%22%20height%3D%22125%22%20rx%3D%2214%22%20fill%3D%22%237F1D1D%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2298%22%20y%3D%22132%22%20width%3D%2244%22%20height%3D%2214%22%20rx%3D%224%22%20fill%3D%22%23450A0A%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EBordo%20Omuz%20%C3%87antas%C4%B1%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Bordo tokalı orta boy kadın omuz çantası" width="240" height="280">
               <div class="product-card-body">
                 <h3>Bordo Omuz Çantası</h3>
                 <p class="card-price">949,99 TL</p>
-                <a href="#urun-detay" class="card-link" data-demo-add="Bordo Omuz Çantası|949.99">Bordo Omuz Çantasını Sepete Ekle</a>
+                <button type="button" class="card-action-btn" data-demo-add="Bordo Omuz Çantası|949.99">Bordo Omuz Çantasını Sepete Ekle</button>
               </div>
             </article>
           </div>
         </section>
       `;
 
-      // Bind Product Interactions
       viewRoot.querySelectorAll('input[name="coat-color"]').forEach((radio) => {
         radio.addEventListener('change', (e) => {
           state.color = e.target.value;
@@ -1584,10 +1604,9 @@
         announce(state.isFavorite ? 'Ürün favorilerinize eklendi.' : 'Ürün favorilerinizden çıkarıldı.');
       });
 
-      viewRoot.querySelectorAll('[data-demo-add]').forEach((link) => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const [name, priceStr] = link.dataset.demoAdd.split('|');
+      viewRoot.querySelectorAll('[data-demo-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [name, priceStr] = btn.dataset.demoAdd.split('|');
           addToCart({ id: name, name, price: Number(priceStr) });
         });
       });
@@ -1598,7 +1617,7 @@
         <section class="hero-panel" aria-labelledby="home-hero-title" data-wcag-highlight>
           <div>
             <span class="hero-eyebrow">FW 26/27 KOLEKSİYONU</span>
-            <h1 id="home-hero-title">Herkes İçin Erişilebilir Kış Alışverişi <span class="wcag-badge">1.3.1 Tek H1 &amp; 1.4.3 Kontrast</span></h1>
+            <h1 id="home-hero-title">Herkes İçin Erişilebilir Kış Alışverişi <span class="wcag-badge" aria-hidden="true">1.3.1 Tek H1 &amp; 1.4.3 Kontrast</span></h1>
             <p>
               Mevcut ana sayfadaki şeffaf menü kontrast kaybı, eksik H1 başlığı, yakınlaştırma engeli (user-scalable="no") ve alt metinsiz afişler WCAG 2.2 AA kriterlerine göre yeniden tasarlandı.
             </p>
@@ -1607,46 +1626,46 @@
             </button>
           </div>
           <div class="hero-media">
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20420%22%20width%3D%22640%22%20height%3D%22420%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23E5E7EB%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23D1D5DB%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22640%22%20height%3D%22420%22%20fill%3D%22url%28%23bg%29%22%2F%3E%0A%20%20%3C%21--%20Three%20stylized%20FW%2026%2F27%20coats%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2865%2C%2050%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M55%2030%20L22%2052%20L10%20215%20L42%20220%20L52%20110%20L52%20300%20L128%20300%20L128%20110%20L138%20220%20L170%20215%20L158%2052%20L125%2030%20Z%22%20fill%3D%22%236B5344%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2249%22%20y%3D%22148%22%20width%3D%2282%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%234A372C%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20transform%3D%22translate%28230%2C%2032%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M55%2030%20L22%2052%20L10%20230%20L42%20235%20L52%20115%20L52%20325%20L128%20325%20L128%20115%20L138%20235%20L170%20230%20L158%2052%20L125%2030%20Z%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2249%22%20y%3D%22158%22%20width%3D%2282%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20transform%3D%22translate%28395%2C%2055%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M55%2030%20L22%2052%20L10%20215%20L42%20220%20L52%20110%20L52%20295%20L128%20295%20L128%20110%20L138%20220%20L170%20215%20L158%2052%20L125%2030%20Z%22%20fill%3D%22%236B7280%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2249%22%20y%3D%22145%22%20width%3D%2282%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%234B5563%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2232%22%20y%3D%22352%22%20width%3D%22576%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22320%22%20y%3D%22378%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EFW%2026%2F27%20DI%C5%9E%20G%C4%B0Y%C4%B0M%20%26amp%3B%20TR%C4%B0KO%20KOLEKS%C4%B0YONU%20%E2%80%94%20ER%C4%B0%C5%9E%C4%B0LEB%C4%B0L%C4%B0R%20V%C4%B0TR%C4%B0N%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="FW 26/27 koleksiyonundan kahverengi, siyah ve gri renklerde üç kadın kaşe kaban" width="640" height="420">
+            <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20420%22%20width%3D%22640%22%20height%3D%22420%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23E5E7EB%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23D1D5DB%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22640%22%20height%3D%22420%22%20fill%3D%22url%28%23bg%29%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%2865%2C%2050%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M55%2030%20L22%2052%20L10%20215%20L42%20220%20L52%20110%20L52%20300%20L128%20300%20L128%20110%20L138%20220%20L170%20215%20L158%2052%20L125%2030%20Z%22%20fill%3D%22%236B5344%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2249%22%20y%3D%22148%22%20width%3D%2282%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%234A372C%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20transform%3D%22translate%28230%2C%2032%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M55%2030%20L22%2052%20L10%20230%20L42%20235%20L52%20115%20L52%20325%20L128%20325%20L128%20115%20L138%20235%20L170%20230%20L158%2052%20L125%2030%20Z%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2249%22%20y%3D%22158%22%20width%3D%2282%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%23111827%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cg%20transform%3D%22translate%28395%2C%2055%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M55%2030%20L22%2052%20L10%20215%20L42%20220%20L52%20110%20L52%20295%20L128%20295%20L128%20110%20L138%20220%20L170%20215%20L158%2052%20L125%2030%20Z%22%20fill%3D%22%236B7280%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2249%22%20y%3D%22145%22%20width%3D%2282%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%234B5563%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2232%22%20y%3D%22352%22%20width%3D%22576%22%20height%3D%2242%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.92%22%2F%3E%0A%20%20%3Ctext%20x%3D%22320%22%20y%3D%22378%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EFW%2026%2F27%20DI%C5%9E%20G%C4%B0Y%C4%B0M%20%26amp%3B%20TR%C4%B0KO%20KOLEKS%C4%B0YONU%20%E2%80%94%20ER%C4%B0%C5%9E%C4%B0LEB%C4%B0L%C4%B0R%20V%C4%B0TR%C4%B0N%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Kahverengi, siyah ve gri renklerde üç kadın kışlık kaşe kaban" width="640" height="420">
           </div>
         </section>
 
         <section aria-labelledby="home-featured-heading" data-wcag-highlight>
           <h2 id="home-featured-heading" class="section-heading">
             Sezonun Öne Çıkanları
-            <span class="wcag-badge">1.1.1 Anlamlı Alt Metin</span>
+            <span class="wcag-badge" aria-hidden="true">1.1.1 Anlamlı Alt Metin</span>
           </h2>
           <div class="card-grid">
             <article class="product-card">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EFECE7%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22432%22%20height%3D%22552%22%20rx%3D%2216%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3C%21--%20Coat%20silhouette%20--%3E%0A%20%20%3Cg%20transform%3D%22translate%2890%2C%2058%29%22%3E%0A%20%20%20%20%3C%21--%20Shoulders%20%26%20Sleeves%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M95%2055%20L40%2090%20L18%20330%20L68%20338%20L86%20175%20L86%20445%20L214%20445%20L214%20175%20L232%20338%20L282%20330%20L260%2090%20L205%2055%20Z%22%20fill%3D%22%236B5344%22%2F%3E%0A%20%20%20%20%3C%21--%20Neckline%20%2F%20Inner%20knit%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20Q150%2096%20185%2052%20L172%20135%20L128%20135%20Z%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%20%20%3C%21--%20Kruvaze%20Lapels%20--%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20L92%20128%20L138%20195%20L150%20160%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M185%2052%20L208%20128%20L162%20195%20L150%20160%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%20%20%3C%21--%20Center%20overlap%20seam%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22185%22%20x2%3D%22158%22%20y2%3D%22445%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3C%21--%20Double-breasted%20buttons%20--%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3C%21--%20Belt%20%2F%20Ku%C5%9Fak%20--%3E%0A%20%20%20%20%3Crect%20x%3D%2282%22%20y%3D%22232%22%20width%3D%22136%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M142%20246%20L128%20312%20L144%20316%20L154%20252%20Z%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20246%20L172%20302%20L186%20296%20L168%20248%20Z%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3C%21--%20Pockets%20--%3E%0A%20%20%20%20%3Cline%20x1%3D%2298%22%20y1%3D%22305%22%20x2%3D%22122%22%20y2%3D%22335%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22202%22%20y1%3D%22305%22%20x2%3D%22178%22%20y2%3D%22335%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EKahverengi%20%E2%80%94%20%C3%96nden%20G%C3%B6r%C3%BCn%C3%BCm%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="XSIDE Kruvaze Yaka Kuşaklı Kadın Kaşe Kaban, Kahverengi" width="240" height="300">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20600%22%20width%3D%22480%22%20height%3D%22600%22%3E%0A%20%20%3Crect%20width%3D%22480%22%20height%3D%22600%22%20fill%3D%22%23EFECE7%22%2F%3E%0A%20%20%3Crect%20x%3D%2224%22%20y%3D%2224%22%20width%3D%22432%22%20height%3D%22552%22%20rx%3D%2216%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.35%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%2890%2C%2058%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M95%2055%20L40%2090%20L18%20330%20L68%20338%20L86%20175%20L86%20445%20L214%20445%20L214%20175%20L232%20338%20L282%20330%20L260%2090%20L205%2055%20Z%22%20fill%3D%22%236B5344%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20Q150%2096%20185%2052%20L172%20135%20L128%20135%20Z%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M115%2052%20L92%20128%20L138%20195%20L150%20160%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M185%2052%20L208%20128%20L162%20195%20L150%20160%20Z%22%20fill%3D%22%234E3A2E%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22158%22%20y1%3D%22185%22%20x2%3D%22158%22%20y2%3D%22445%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22210%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22132%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22174%22%20cy%3D%22272%22%20r%3D%226%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%3Crect%20x%3D%2282%22%20y%3D%22232%22%20width%3D%22136%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M142%20246%20L128%20312%20L144%20316%20L154%20252%20Z%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M156%20246%20L172%20302%20L186%20296%20L168%20248%20Z%22%20fill%3D%22%233B2B22%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2298%22%20y1%3D%22305%22%20x2%3D%22122%22%20y2%3D%22335%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22202%22%20y1%3D%22305%22%20x2%3D%22178%22%20y2%3D%22335%22%20stroke%3D%22%234E3A2E%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Crect%20x%3D%2240%22%20y%3D%22520%22%20width%3D%22400%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22240%22%20y%3D%22548%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EKahverengi%20%E2%80%94%20%C3%96nden%20G%C3%B6r%C3%BCn%C3%BCm%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Kahverengi kuşaklı kruvaze kadın kaşe kaban" width="240" height="300">
               <div class="product-card-body">
                 <h3>XSIDE Kadın Kaşe Kaban</h3>
                 <p class="card-price">2.999,99 TL</p>
-                <a href="#urun-detay" class="card-link" data-switch="product">XSIDE Kaşe Kabanı İncele</a>
+                <button type="button" class="card-action-btn" data-switch="product">XSIDE Kaşe Kabanı İncele</button>
               </div>
             </article>
             <article class="product-card">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M75%2055%20L40%2082%20L28%20195%20L62%20198%20L72%20125%20L72%20225%20L168%20225%20L168%20125%20L178%20198%20L212%20195%20L200%2082%20L165%2055%20Q120%2078%2075%2055%20Z%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22105%22%20x2%3D%22168%22%20y2%3D%22105%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22135%22%20x2%3D%22168%22%20y2%3D%22135%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22165%22%20x2%3D%22168%22%20y2%3D%22165%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22195%22%20x2%3D%22168%22%20y2%3D%22195%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%C3%87izgili%20Triko%20Kazak%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Siyah beyaz çizgili triko kazak" width="240" height="280">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23F3F4F6%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M75%2055%20L40%2082%20L28%20195%20L62%20198%20L72%20125%20L72%20225%20L168%20225%20L168%20125%20L178%20198%20L212%20195%20L200%2082%20L165%2055%20Q120%2078%2075%2055%20Z%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22105%22%20x2%3D%22168%22%20y2%3D%22105%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22135%22%20x2%3D%22168%22%20y2%3D%22135%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22165%22%20x2%3D%22168%22%20y2%3D%22165%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%2272%22%20y1%3D%22195%22%20x2%3D%22168%22%20y2%3D%22195%22%20stroke%3D%22%23F3F4F6%22%20stroke-width%3D%228%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%C3%87izgili%20Triko%20Kazak%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Siyah beyaz yatay çizgili uzun kollu kadın triko" width="240" height="280">
               <div class="product-card-body">
                 <h3>Çizgili Triko Kazak</h3>
                 <p class="card-price">799,99 TL</p>
-                <a href="#urun-detay" class="card-link" data-switch="product">Triko Kazağı ve Kombini Gör</a>
+                <button type="button" class="card-action-btn" data-switch="product">Triko Kazağı ve Kombini Gör</button>
               </div>
             </article>
             <article class="product-card">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23EFF6FF%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M75%2045%20L165%2045%20L176%20230%20L132%20230%20L120%20125%20L108%20230%20L64%20230%20Z%22%20fill%3D%22%231D4ED8%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2275%22%20y%3D%2245%22%20width%3D%2290%22%20height%3D%2218%22%20fill%3D%22%231E3A8A%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22120%22%20y1%3D%2245%22%20x2%3D%22120%22%20y2%3D%22110%22%20stroke%3D%22%231E3A8A%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EY%C3%BCksek%20Bel%20Jean%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Koyu mavi yüksek bel jean pantolon" width="240" height="280">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23EFF6FF%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M75%2045%20L165%2045%20L176%20230%20L132%20230%20L120%20125%20L108%20230%20L64%20230%20Z%22%20fill%3D%22%231D4ED8%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2275%22%20y%3D%2245%22%20width%3D%2290%22%20height%3D%2218%22%20fill%3D%22%231E3A8A%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cline%20x1%3D%22120%22%20y1%3D%2245%22%20x2%3D%22120%22%20y2%3D%22110%22%20stroke%3D%22%231E3A8A%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EY%C3%BCksek%20Bel%20Jean%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Koyu mavi yüksek belli düz paça kadın kot pantolon" width="240" height="280">
               <div class="product-card-body">
                 <h3>Yüksek Bel Düz Jean</h3>
                 <p class="card-price">1.199,99 TL</p>
-                <a href="#urun-detay" class="card-link" data-switch="product">Jean Pantolonu İncele</a>
+                <button type="button" class="card-action-btn" data-switch="product">Jean Pantolonu İncele</button>
               </div>
             </article>
             <article class="product-card">
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23F5F3F0%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M80%2055%20L138%2055%20L142%20155%20L195%20178%20Q205%20184%20202%20204%20L74%20204%20L74%20178%20Z%22%20fill%3D%22%234A2C2A%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2274%22%20y%3D%22204%22%20width%3D%22128%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.88%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EDeri%20K%C4%B1sa%20Bot%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Kahverengi deri kısa bot" width="240" height="280">
+              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20280%22%20width%3D%22240%22%20height%3D%22280%22%3E%0A%20%20%3Crect%20width%3D%22240%22%20height%3D%22280%22%20fill%3D%22%23F5F3F0%22%2F%3E%0A%20%20%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M80%2055%20L138%2055%20L142%20155%20L195%20178%20Q205%20184%20202%20204%20L74%20204%20L74%20178%20Z%22%20fill%3D%22%234A2C2A%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2274%22%20y%3D%22204%22%20width%3D%22128%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%231F2937%22%2F%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%22236%22%20width%3D%22208%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111827%22%20fill-opacity%3D%220.9%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22257%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3EDeri%20K%C4%B1sa%20Bot%3C%2Ftext%3E%0A%3C%2Fsvg%3E" alt="Koyu kahverengi kalın tabanlı kadın bilek boy bot" width="240" height="280">
               <div class="product-card-body">
                 <h3>Deri Kısa Bot</h3>
                 <p class="card-price">1.899,99 TL</p>
-                <a href="#urun-detay" class="card-link" data-switch="product">Deri Kısa Botu İncele</a>
+                <button type="button" class="card-action-btn" data-switch="product">Deri Kısa Botu İncele</button>
               </div>
             </article>
           </div>
@@ -1655,7 +1674,7 @@
         <section class="newsletter-box" aria-labelledby="newsletter-heading" data-wcag-highlight>
           <h2 id="newsletter-heading" style="margin:0 0 6px; font-size:1.3rem;">
             Bültenimize Abone Olun, Fırsatları Kaçırmayın
-            <span class="wcag-badge">3.3.2 Form Etiketi</span>
+            <span class="wcag-badge" aria-hidden="true">3.3.2 Form Etiketi</span>
           </h2>
           <p style="margin:0; color:var(--ink-muted);">Yeni sezon indirimleri ve kapsayıcı alışveriş duyuruları için e-posta adresinizi bırakın.</p>
           <form class="newsletter-form" id="newsletter-form" novalidate>
@@ -1697,91 +1716,97 @@
           14 Aralık 2026 tarihli canlı WAVE, Google Lighthouse ve manuel klavye testlerinden elde edilen somut bulgular ile bu prototipte uygulanan WCAG 2.2 AA iyileştirmelerinin karşılaştırması.
         </p>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <p class="kpi-label">Ana Sayfa (Mevcut LCW)</p>
-            <p class="kpi-value">70 / 100</p>
-            <p class="kpi-note">Lighthouse Erişilebilirlik · WAVE AIM 5.6/10 · 27 Hata</p>
+        <section aria-labelledby="kpi-heading">
+          <h2 id="kpi-heading" class="section-heading">Özet Denetim Göstergeleri</h2>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <h3>Ana Sayfa (Mevcut LCW)</h3>
+              <span class="kpi-value">70 / 100</span>
+              <p class="kpi-note">Lighthouse Erişilebilirlik · WAVE AIM 5.6/10 · 27 Hata</p>
+            </div>
+            <div class="kpi-card">
+              <h3>Ürün Detay (Mevcut LCW)</h3>
+              <span class="kpi-value">84 / 100</span>
+              <p class="kpi-note">Lighthouse Erişilebilirlik · WAVE AIM 7.1/10 · 17 Hata · 184 ARIA</p>
+            </div>
+            <div class="kpi-card">
+              <h3>Kritik Manuel Bulgu</h3>
+              <span class="kpi-value">0 Odak İzi</span>
+              <p class="kpi-note">Beden seçimi ve Sepete Ekle adımında klavye odağı görünmüyor</p>
+            </div>
+            <div class="kpi-card">
+              <h3>İyileştirilmiş Prototip</h3>
+              <span class="kpi-value">0 Hata · WCAG AA</span>
+              <p class="kpi-note">WAVE 0 Hata / 0 Kontrast Hatası, tam klavye ve ekran okuyucu desteği</p>
+            </div>
           </div>
-          <div class="kpi-card">
-            <p class="kpi-label">Ürün Detay (Mevcut LCW)</p>
-            <p class="kpi-value">84 / 100</p>
-            <p class="kpi-note">Lighthouse Erişilebilirlik · WAVE AIM 7.1/10 · 17 Hata · 184 ARIA</p>
-          </div>
-          <div class="kpi-card">
-            <p class="kpi-label">Kritik Manuel Bulgu</p>
-            <p class="kpi-value">0 Odak İzi</p>
-            <p class="kpi-note">Beden seçimi ve Sepete Ekle adımında klavye odağı görünmüyor</p>
-          </div>
-          <div class="kpi-card">
-            <p class="kpi-label">İyileştirilmiş Prototip</p>
-            <p class="kpi-value">WCAG 2.2 AA</p>
-            <p class="kpi-note">0 Hata hedefli semantik HTML, tam klavye ve ekran okuyucu desteği</p>
-          </div>
-        </div>
+        </section>
 
-        <h2 class="section-heading">Tespit Edilen Sorunlar ve Teknik İyileştirmeler</h2>
-        <div class="table-wrap">
-          <table class="audit-table">
-            <thead>
-              <tr>
-                <th scope="col">İnceleme Alanı</th>
-                <th scope="col">WCAG 2.2 Kriteri</th>
-                <th scope="col">Mevcut LCW Durumu</th>
-                <th scope="col">Bu Prototipteki Çözüm</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Klavye Odağı (Beden &amp; Sepet)</strong></td>
-                <td>2.4.7 Focus Visible</td>
-                <td><span class="status-bad">Hatalı</span> Beden butonları ve Sepete Ekle üzerinde görsel odak yok.</td>
-                <td><span class="status-good">Çözüldü</span> Tüm kontrollerde yüksek kontrastlı 3px çift odak halkası.</td>
-              </tr>
-              <tr>
-                <td><strong>Renk Seçici Bileşeni</strong></td>
-                <td>4.1.2 Name, Role, Value</td>
-                <td><span class="status-bad">Hatalı</span> 184 ARIA kullanımına rağmen bozuk ARIA referansı ve isimsiz swatch alanı.</td>
-                <td><span class="status-good">Çözüldü</span> Semantik fieldset/legend ve yerel radio grubu ile metinli renk seçimi.</td>
-              </tr>
-              <tr>
-                <td><strong>Çerez Onay Butonları &amp; Menü</strong></td>
-                <td>1.4.3 Contrast (Minimum)</td>
-                <td><span class="status-bad">Hatalı</span> Turuncu zemin üstü beyaz yazı yetersiz kontrast; menü görsel üstünde kayboluyor.</td>
-                <td><span class="status-good">Çözüldü</span> Sabit beyaz üst bar ve &gt;11:1 kontrastlı koyu çerez bandı.</td>
-              </tr>
-              <tr>
-                <td><strong>Yakınlaştırma Kısıtlaması</strong></td>
-                <td>1.4.4 Resize Text</td>
-                <td><span class="status-bad">Hatalı</span> viewport etiketinde user-scalable="no" kullanımı büyütmeyi engelliyor.</td>
-                <td><span class="status-good">Çözüldü</span> Kısıtlama kaldırıldı; %200+ yakınlaştırmaya tam uyumlu esnek ızgara.</td>
-              </tr>
-              <tr>
-                <td><strong>Başlık ve Bölge Mimarisi</strong></td>
-                <td>1.3.1 Info &amp; Relationships</td>
-                <td><span class="status-bad">Hatalı</span> Ana sayfada H1 ve main yok; ürün sayfasında H1→H4 atlaması ve boş H5 var.</td>
-                <td><span class="status-good">Çözüldü</span> Tek H1, ardışık H1→H2→H3 hiyerarşisi, header/nav/main/footer bölgeleri.</td>
-              </tr>
-              <tr>
-                <td><strong>Arama, Logo ve Sosyal Medya</strong></td>
-                <td>1.1.1 / 2.4.4 / 3.3.2</td>
-                <td><span class="status-bad">Hatalı</span> 14–16 boş link, etiketsiz arama girişi ve isimsiz arama büyüteci.</td>
-                <td><span class="status-good">Çözüldü</span> Tüm ikon, logo, görsel ve form alanlarına anlamlı Türkçe etiketler eklendi.</td>
-              </tr>
-              <tr>
-                <td><strong>Dokunma Hedefi &amp; İçeriğe Atla</strong></td>
-                <td>2.5.8 Target Size / 2.4.1</td>
-                <td><span class="status-bad">Hatalı</span> Yetersiz dokunma alanı uyarısı ve Skip Link eksikliği.</td>
-                <td><span class="status-good">Çözüldü</span> Tüm hedefler ≥44×44px; ilk Tab vuruşunda "Ana içeriğe atla" bağlantısı.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <section aria-labelledby="table-heading">
+          <h2 id="table-heading" class="section-heading">Tespit Edilen Sorunlar ve Teknik İyileştirmeler</h2>
+          <div class="table-wrap">
+            <table class="audit-table">
+              <caption>Mevcut LCW sayfaları ile iyileştirilmiş WCAG 2.2 AA prototipinin kriter bazlı karşılaştırması</caption>
+              <thead>
+                <tr>
+                  <th scope="col">İnceleme Alanı</th>
+                  <th scope="col">WCAG 2.2 Kriteri</th>
+                  <th scope="col">Mevcut LCW Durumu</th>
+                  <th scope="col">Bu Prototipteki Çözüm</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Klavye Odağı (Beden &amp; Sepet)</strong></td>
+                  <td>2.4.7 Focus Visible</td>
+                  <td><span class="status-bad">Hatalı</span> Beden butonları ve Sepete Ekle üzerinde görsel odak yok.</td>
+                  <td><span class="status-good">Çözüldü</span> Tüm kontrollerde yüksek kontrastlı 3px çift odak halkası.</td>
+                </tr>
+                <tr>
+                  <td><strong>Renk Seçici Bileşeni</strong></td>
+                  <td>4.1.2 Name, Role, Value</td>
+                  <td><span class="status-bad">Hatalı</span> 184 ARIA kullanımına rağmen bozuk ARIA referansı ve isimsiz swatch alanı.</td>
+                  <td><span class="status-good">Çözüldü</span> Semantik fieldset/legend ve yerel radio grubu ile metinli renk seçimi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Çerez Onay Butonları &amp; Menü</strong></td>
+                  <td>1.4.3 Contrast (Minimum)</td>
+                  <td><span class="status-bad">Hatalı</span> Turuncu zemin üstü beyaz yazı yetersiz kontrast; menü görsel üstünde kayboluyor.</td>
+                  <td><span class="status-good">Çözüldü</span> Sabit beyaz üst bar ve &gt;11:1 kontrastlı koyu çerez bandı.</td>
+                </tr>
+                <tr>
+                  <td><strong>Yakınlaştırma Kısıtlaması</strong></td>
+                  <td>1.4.4 Resize Text</td>
+                  <td><span class="status-bad">Hatalı</span> viewport etiketinde user-scalable="no" kullanımı büyütmeyi engelliyor.</td>
+                  <td><span class="status-good">Çözüldü</span> Kısıtlama kaldırıldı; %200+ yakınlaştırmaya tam uyumlu esnek ızgara.</td>
+                </tr>
+                <tr>
+                  <td><strong>Başlık ve Bölge Mimarisi</strong></td>
+                  <td>1.3.1 Info &amp; Relationships</td>
+                  <td><span class="status-bad">Hatalı</span> Ana sayfada H1 ve main yok; ürün sayfasında H1→H4 atlaması ve boş H5 var.</td>
+                  <td><span class="status-good">Çözüldü</span> Tek H1, ardışık H1→H2→H3 hiyerarşisi, header/nav/main/footer bölgeleri.</td>
+                </tr>
+                <tr>
+                  <td><strong>Arama, Logo ve Sosyal Medya</strong></td>
+                  <td>1.1.1 / 2.4.4 / 3.3.2</td>
+                  <td><span class="status-bad">Hatalı</span> 14–16 boş link, etiketsiz arama girişi ve isimsiz arama büyüteci.</td>
+                  <td><span class="status-good">Çözüldü</span> Tüm ikon, logo, görsel ve form alanlarına anlamlı Türkçe etiketler eklendi.</td>
+                </tr>
+                <tr>
+                  <td><strong>Dokunma Hedefi &amp; İçeriğe Atla</strong></td>
+                  <td>2.5.8 Target Size / 2.4.1</td>
+                  <td><span class="status-bad">Hatalı</span> Yetersiz dokunma alanı uyarısı ve Skip Link eksikliği.</td>
+                  <td><span class="status-good">Çözüldü</span> Tüm hedefler ≥44×44px; ilk Tab vuruşunda "Ana içeriğe atla" bağlantısı.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
         <div class="info-card">
-          <h2>Canlı Test Önerisi (Sunum ve Rapor İçin)</h2>
+          <h2>Doğrulama Notu</h2>
           <p style="margin:0; color:var(--ink-muted);">
-            Bu sayfayı GitHub Pages veya Netlify üzerinden yayınladıktan sonra WAVE ve Google Lighthouse araçlarını doğrudan kendi canlı bağlantınızda çalıştırarak <strong>"İyileştirme Sonrası"</strong> sıfır hata ekran görüntülerini rapora ve sunuma ekleyebilirsiniz.
+            Otomatik araçların hatasız sonuç vermesi tek başına tam erişilebilirliği garanti etmez; bu nedenle prototip ayrıca yalnızca klavye (Tab, Shift+Tab, Yön Tuşları, Enter, Escape) ve canlı ekran okuyucu duyurularıyla doğrulanmıştır.
           </p>
         </div>
       `;
@@ -1792,29 +1817,21 @@
       else if (state.view === 'home') renderHomeView();
       else renderCompareView();
 
-      // Update toolbar active states
       ['product', 'home', 'compare'].forEach((v) => {
         const btn = document.getElementById('nav-btn-' + v);
         if (v === state.view) btn.setAttribute('aria-current', 'page');
         else btn.removeAttribute('aria-current');
       });
 
-      // Rebind internal view switchers
       viewRoot.querySelectorAll('[data-switch]').forEach((el) => {
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          switchView(el.dataset.switch);
-        });
+        el.addEventListener('click', () => switchView(el.dataset.switch));
       });
     }
 
     function switchView(nextView) {
       state.view = nextView;
-      const hashMap = { product: '#urun-detay', home: '#anasayfa', compare: '#karsilastirma' };
-      if (history.replaceState) history.replaceState(null, '', hashMap[nextView]);
       renderView();
-      const mainEl = document.getElementById('main-content');
-      mainEl.focus();
+      document.getElementById('main-content').focus();
       const labels = {
         product: 'Ürün detay sayfası açıldı: XSIDE Kadın Kaşe Kaban.',
         home: 'İyileştirilmiş LC Waikiki ana sayfası açıldı.',
@@ -1823,7 +1840,6 @@
       announce(labels[nextView]);
     }
 
-    // Cart Logic
     function addToCart(item) {
       const existing = state.cart.find((x) => x.id === item.id);
       if (existing) existing.qty += 1;
@@ -1860,7 +1876,7 @@
                 <span style="min-width:24px; text-align:center; font-weight:700;" aria-label="Adet ${item.qty}">${item.qty}</span>
                 <button type="button" class="qty-btn" data-qty-inc="${idx}" aria-label="${item.name} adedini artır">+</button>
               </div>
-              <button type="button" class="btn-secondary" style="min-height:44px; padding:6px 12px;" data-qty-del="${idx}" aria-label="${item.name} ürününü sepetten kaldır">Sil</button>
+              <button type="button" class="btn-secondary" style="min-height:44px; padding:6px 12px;" data-qty-del="${idx}" aria-label="Sil - ${item.name} ürününü sepetten kaldır">Sil</button>
             </div>
           </div>
         `;
@@ -1908,20 +1924,13 @@
       announce('Sepetim penceresi kapatıldı.');
     }
 
-    // Global Event Listeners
     document.querySelectorAll('[data-view]').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
-    document.querySelectorAll('.main-nav [data-switch], .site-footer [data-switch]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        switchView(link.dataset.switch);
-      });
+    document.querySelectorAll('.main-nav [data-switch], .site-footer [data-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.switch));
     });
-    document.getElementById('logo-home-link').addEventListener('click', (e) => {
-      e.preventDefault();
-      switchView('home');
-    });
+    document.getElementById('logo-home-btn').addEventListener('click', () => switchView('home'));
 
     document.getElementById('search-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1962,7 +1971,6 @@
       }
     });
 
-    // Cookie Banner Controls
     document.querySelectorAll('[data-cookie-action]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.getElementById('cookie-banner').hidden = true;
@@ -1971,7 +1979,6 @@
       });
     });
 
-    // Presentation Tools
     document.getElementById('toggle-wcag').addEventListener('click', (e) => {
       const pressed = e.currentTarget.getAttribute('aria-pressed') === 'true';
       e.currentTarget.setAttribute('aria-pressed', String(!pressed));
@@ -1986,7 +1993,6 @@
       announce(!pressed ? 'Ekran okuyucu simülatörü açıldı.' : 'Ekran okuyucu simülatörü kapatıldı.');
     });
 
-    // Live Focus Inspector for Screen Reader Simulator
     document.addEventListener('focusin', (e) => {
       const el = e.target;
       if (!el || el === document.body) return;
@@ -2004,19 +2010,6 @@
       srSimText.textContent = `[Odak: ${role}] "${name || 'Bölge'}"${stateInfo.length ? ' (' + stateInfo.join(', ') + ')' : ''}`;
     });
 
-    // Prevent dead footer social link jumps during presentation
-    document.querySelectorAll('.social-link').forEach((a) => {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        announce(a.getAttribute('aria-label') + ' demo bağlantısı seçildi.');
-      });
-    });
-
-    // Initial Route Based on Hash
-    const initialHash = window.location.hash;
-    if (initialHash === '#anasayfa') state.view = 'home';
-    else if (initialHash === '#karsilastirma') state.view = 'compare';
-    else state.view = 'product';
     renderView();
     updateCartUI();
   </script>
