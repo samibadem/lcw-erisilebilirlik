@@ -581,10 +581,10 @@
 
   <aside id="sr-simulator" class="sr-sim" aria-label="Ekran okuyucu canlı simülatörü" hidden>
     <div class="sr-sim-title">Ekran Okuyucu Simülatörü (Türkçe Sesli · Web Speech)</div>
-    <p class="sr-sim-output" id="sr-sim-text">Klavyede Tab tuşuna basarak gezin; odaklanılan öğeler Türkçe sesli okunur ve burada canlı görünür.</p>
+    <p class="sr-sim-output" id="sr-sim-text">Masaüstünde Tab tuşuyla, mobilde öğelere dokunarak gezin; seçilen öğeler Türkçe sesli okunur ve burada canlı görünür.</p>
     <div class="sr-sim-actions">
       <button type="button" class="sr-mini-btn" id="sr-voice-toggle" aria-pressed="true">Sesli Okuma: Açık</button>
-      <button type="button" class="sr-mini-btn" id="sr-stop-btn">Sustur (Ctrl)</button>
+      <button type="button" class="sr-mini-btn" id="sr-stop-btn">Sustur</button>
     </div>
   </aside>
 
@@ -1427,7 +1427,7 @@
       if (nextActive) {
         loadTurkishVoice();
         announce(('speechSynthesis' in window)
-          ? 'Ekran okuyucu simülatörü açıldı. Tab tuşu ile gezinerek Türkçe sesli okumayı dinleyebilirsiniz.'
+          ? 'Ekran okuyucu simülatörü açıldı. Masaüstünde Tab tuşuyla, mobilde öğelere dokunarak Türkçe sesli okumayı dinleyebilirsiniz.'
           : 'Ekran okuyucu simülatörü açıldı. Metin akışı aktif.');
       } else {
         stopSpeech();
@@ -1459,6 +1459,9 @@
       if (tag === 'a') return 'Bağlantı';
       if (tag === 'select') return 'Açılır liste';
       if (tag === 'main') return 'Ana içerik';
+      if (tag === 'h1' || tag === 'h2' || tag === 'h3') return 'Başlık';
+      if (tag === 'p' || tag === 'li' || tag === 'span' || tag === 'div') return 'Metin';
+      if (tag === 'img') return 'Görsel';
       if (tag === 'input') {
         if (el.type === 'radio') return 'Radyo düğmesi';
         if (el.type === 'search') return 'Arama alanı';
@@ -1468,16 +1471,22 @@
       return explicitRole || tag;
     }
 
-    document.addEventListener('focusin', (e) => {
-      const el = e.target;
+    let lastReadTarget = null;
+    let lastReadTime = 0;
+
+    function readElement(el) {
       if (!el || el === document.body) return;
+      const now = Date.now();
+      if (el === lastReadTarget && now - lastReadTime < 800) return;
+
       const roleTr = getTurkishRole(el);
-      let name = el.getAttribute('aria-label') || '';
+      let name = el.getAttribute('aria-label') || el.getAttribute('alt') || '';
       if (!name && el.id) {
         const lbl = document.querySelector(`label[for="${el.id}"]`);
         if (lbl) name = lbl.textContent.trim().replace(/\s+/g, ' ');
       }
-      if (!name) name = (el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+      if (!name) name = (el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 120);
+      if (!name) return;
 
       let groupPrefix = '';
       if (el.tagName.toLowerCase() === 'input' && el.type === 'radio') {
@@ -1496,11 +1505,26 @@
       if (el.getAttribute('aria-current') === 'page') stateInfo.push('geçerli sayfa');
       if (el.type === 'radio' && el.checked) stateInfo.push('seçili');
 
-      const displayLabel = name || 'Ana bölge';
-      const spokenLine = `${groupPrefix}${displayLabel}, ${roleTr}${stateInfo.length ? ', ' + stateInfo.join(', ') : ''}`;
-      srSimText.textContent = `[${roleTr}] "${displayLabel}"${stateInfo.length ? ' (' + stateInfo.join(', ') + ')' : ''}`;
+      const spokenLine = `${groupPrefix}${name}, ${roleTr}${stateInfo.length ? ', ' + stateInfo.join(', ') : ''}`;
+      srSimText.textContent = `[${roleTr}] "${name}"${stateInfo.length ? ' (' + stateInfo.join(', ') + ')' : ''}`;
 
-      if (Date.now() - lastAnnounceTime > 380) speakTurkish(spokenLine);
+      lastReadTarget = el;
+      lastReadTime = now;
+      if (now - lastAnnounceTime > 380) speakTurkish(spokenLine);
+    }
+
+    document.addEventListener('focusin', (e) => {
+      readElement(e.target);
+    });
+
+    // Mobilde ekran okuyucu simülatörü açıkken dokunulan öğeyi sesli oku
+    document.addEventListener('click', (e) => {
+      if (!state.srActive) return;
+      if (Date.now() - lastAnnounceTime < 350) return;
+      const raw = e.target;
+      if (!raw || raw.closest('#sr-simulator')) return;
+      const target = raw.closest('button, a, input, select, h1, h2, h3, .price, .rating-box, img, p, li');
+      if (target) readElement(target);
     });
 
     renderView();
