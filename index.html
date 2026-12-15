@@ -426,6 +426,9 @@
     }
     .sr-mini-btn:hover { background: #374151; }
     .sr-mini-btn[aria-pressed="true"] { background: #FFFFFF; color: var(--lcw-navy); border-color: #FFFFFF; }
+    @media (hover: none), (pointer: coarse) {
+      .desktop-only { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -584,7 +587,7 @@
     <p class="sr-sim-output" id="sr-sim-text">Masaüstünde Tab tuşuyla, mobilde öğelere dokunarak gezin; seçilen öğeler Türkçe sesli okunur ve burada canlı görünür.</p>
     <div class="sr-sim-actions">
       <button type="button" class="sr-mini-btn" id="sr-voice-toggle" aria-pressed="true">Sesli Okuma: Açık</button>
-      <button type="button" class="sr-mini-btn" id="sr-stop-btn">Sustur</button>
+      <button type="button" class="sr-mini-btn" id="sr-stop-btn">Sustur<span class="desktop-only"> (Ctrl)</span></button>
     </div>
   </aside>
 
