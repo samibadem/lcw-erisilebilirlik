@@ -1147,7 +1147,7 @@
       bottom: 84px;
       right: 20px;
       z-index: 70;
-      width: 340px;
+      width: 370px;
       max-width: calc(100vw - 40px);
       background: #111827;
       color: #FFFFFF;
@@ -1160,16 +1160,41 @@
     .sr-sim-title {
       font-weight: 800;
       color: var(--badge-bg);
-      margin: 0 0 6px;
-      font-size: 0.85rem;
-      letter-spacing: 0.03em;
+      margin: 0 0 8px;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
     }
     .sr-sim-output {
-      margin: 0;
+      margin: 0 0 12px;
       color: #FFFFFF;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.85rem;
       line-height: 1.45;
+    }
+    .sr-sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sr-mini-btn {
+      background: #1F2937;
+      color: #FFFFFF;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 6px;
+      padding: 6px 12px;
+      min-height: 44px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .sr-mini-btn:hover {
+      background: #374151;
+    }
+    .sr-mini-btn[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--lcw-navy);
+      border-color: #FFFFFF;
     }
   </style>
 </head>
@@ -1322,8 +1347,12 @@
   </div>
 
   <aside id="sr-simulator" class="sr-sim" aria-label="Ekran okuyucu canlı simülatörü" hidden>
-    <div class="sr-sim-title">Ekran Okuyucu Simülatörü (NVDA / VoiceOver)</div>
-    <p class="sr-sim-output" id="sr-sim-text">Klavyede Tab tuşuna basarak gezin; odaklanılan öğenin sesli okunuşu burada canlı görünür.</p>
+    <div class="sr-sim-title">Ekran Okuyucu Simülatörü (Türkçe Sesli · Web Speech)</div>
+    <p class="sr-sim-output" id="sr-sim-text">Klavyede Tab tuşuna basarak gezin; odaklanılan öğeler Türkçe sesli okunur ve burada canlı görünür.</p>
+    <div class="sr-sim-actions">
+      <button type="button" class="sr-mini-btn" id="sr-voice-toggle" aria-pressed="true">Sesli Okuma: Açık</button>
+      <button type="button" class="sr-mini-btn" id="sr-stop-btn">Sustur (Ctrl)</button>
+    </div>
   </aside>
 
   <script>
@@ -1372,7 +1401,9 @@
       size: '',
       isFavorite: false,
       cart: [],
-      lastFocusedBeforeDrawer: null
+      lastFocusedBeforeDrawer: null,
+      srActive: false,
+      srVoiceOn: true
     };
 
     const viewRoot = document.getElementById('view-root');
@@ -1380,10 +1411,55 @@
     const srSimText = document.getElementById('sr-sim-text');
     const cartDrawer = document.getElementById('cart-drawer');
 
+    let preferredTrVoice = null;
+    let lastAnnounceTime = 0;
+
+    function loadTurkishVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      preferredTrVoice =
+        voices.find((v) => v.lang && v.lang.toLowerCase() === 'tr-tr') ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('tr')) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadTurkishVoice();
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', loadTurkishVoice);
+      } else {
+        window.speechSynthesis.onvoiceschanged = loadTurkishVoice;
+      }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speakTurkish(text) {
+      if (!state.srActive || !state.srVoiceOn) return;
+      if (!('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'tr-TR';
+        utter.rate = 1.05;
+        utter.pitch = 1.0;
+        if (preferredTrVoice) utter.voice = preferredTrVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        // Fallback silently to visual caption panel if speech fails
+      }
+    }
+
     function announce(message) {
       globalLive.textContent = '';
       setTimeout(() => { globalLive.textContent = message; }, 30);
-      srSimText.textContent = '[Durum Duyurusu] ' + message;
+      srSimText.textContent = '[Durum] ' + message;
+      lastAnnounceTime = Date.now();
+      speakTurkish(message);
     }
 
     function formatTL(amount) {
@@ -1969,6 +2045,9 @@
       if (e.key === 'Escape' && !cartDrawer.hidden) {
         closeCartDrawer();
       }
+      if (e.key === 'Control' && state.srActive) {
+        stopSpeech();
+      }
     });
 
     document.querySelectorAll('[data-cookie-action]').forEach((btn) => {
@@ -1987,27 +2066,92 @@
     });
 
     document.getElementById('toggle-sr').addEventListener('click', (e) => {
-      const pressed = e.currentTarget.getAttribute('aria-pressed') === 'true';
-      e.currentTarget.setAttribute('aria-pressed', String(!pressed));
-      document.getElementById('sr-simulator').hidden = pressed;
-      announce(!pressed ? 'Ekran okuyucu simülatörü açıldı.' : 'Ekran okuyucu simülatörü kapatıldı.');
+      const wasActive = e.currentTarget.getAttribute('aria-pressed') === 'true';
+      const nextActive = !wasActive;
+      state.srActive = nextActive;
+      e.currentTarget.setAttribute('aria-pressed', String(nextActive));
+      document.getElementById('sr-simulator').hidden = !nextActive;
+      if (nextActive) {
+        loadTurkishVoice();
+        const supportNote = ('speechSynthesis' in window)
+          ? 'Ekran okuyucu simülatörü açıldı. Tab tuşu ile gezinerek Türkçe sesli okumayı dinleyebilirsiniz.'
+          : 'Ekran okuyucu simülatörü açıldı. Tarayıcınız ses sentezlemeyi desteklemiyor, metin akışı aktif.';
+        announce(supportNote);
+      } else {
+        stopSpeech();
+        globalLive.textContent = 'Ekran okuyucu simülatörü kapatıldı.';
+      }
     });
+
+    document.getElementById('sr-voice-toggle').addEventListener('click', (e) => {
+      state.srVoiceOn = !state.srVoiceOn;
+      e.currentTarget.setAttribute('aria-pressed', String(state.srVoiceOn));
+      e.currentTarget.textContent = state.srVoiceOn ? 'Sesli Okuma: Açık' : 'Sesli Okuma: Kapalı';
+      if (state.srVoiceOn) {
+        announce('Türkçe sesli okuma açıldı.');
+      } else {
+        stopSpeech();
+        srSimText.textContent = '[Durum] Sesli okuma kapatıldı (yalnızca görsel metin akışı aktif).';
+      }
+    });
+
+    document.getElementById('sr-stop-btn').addEventListener('click', () => {
+      stopSpeech();
+      srSimText.textContent = '[Durum] Konuşma durduruldu.';
+    });
+
+    function getTurkishRole(el) {
+      const explicitRole = el.getAttribute('role');
+      if (explicitRole === 'dialog') return 'Pencere';
+      const tag = el.tagName.toLowerCase();
+      if (tag === 'button') return 'Düğme';
+      if (tag === 'a') return 'Bağlantı';
+      if (tag === 'main') return 'Ana içerik';
+      if (tag === 'input') {
+        if (el.type === 'radio') return 'Radyo düğmesi';
+        if (el.type === 'search') return 'Arama alanı';
+        if (el.type === 'email') return 'E-posta alanı';
+        return 'Metin alanı';
+      }
+      return explicitRole || tag;
+    }
 
     document.addEventListener('focusin', (e) => {
       const el = e.target;
       if (!el || el === document.body) return;
-      const role = el.getAttribute('role') || el.tagName.toLowerCase();
+      const roleTr = getTurkishRole(el);
       let name = el.getAttribute('aria-label') || '';
       if (!name && el.id) {
         const lbl = document.querySelector(`label[for="${el.id}"]`);
-        if (lbl) name = lbl.textContent.trim();
+        if (lbl) name = lbl.textContent.trim().replace(/\s+/g, ' ');
       }
-      if (!name) name = (el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 70);
+      if (!name) name = (el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+
+      let groupPrefix = '';
+      if (el.tagName.toLowerCase() === 'input' && el.type === 'radio') {
+        const fs = el.closest('fieldset');
+        if (fs) {
+          const leg = fs.querySelector('legend');
+          if (leg) {
+            const cleanLegend = leg.textContent.split(':')[0].trim();
+            if (cleanLegend) groupPrefix = cleanLegend + ', ';
+          }
+        }
+      }
+
       const stateInfo = [];
       if (el.getAttribute('aria-pressed') === 'true') stateInfo.push('basılı');
       if (el.getAttribute('aria-current') === 'page') stateInfo.push('geçerli sayfa');
       if (el.type === 'radio' && el.checked) stateInfo.push('seçili');
-      srSimText.textContent = `[Odak: ${role}] "${name || 'Bölge'}"${stateInfo.length ? ' (' + stateInfo.join(', ') + ')' : ''}`;
+
+      const displayLabel = name || 'Ana bölge';
+      const spokenLine = `${groupPrefix}${displayLabel}, ${roleTr}${stateInfo.length ? ', ' + stateInfo.join(', ') : ''}`;
+      srSimText.textContent = `[${roleTr}] "${displayLabel}"${stateInfo.length ? ' (' + stateInfo.join(', ') + ')' : ''}`;
+
+      // Avoid interrupting an immediate status announcement triggered right before focus move
+      if (Date.now() - lastAnnounceTime > 380) {
+        speakTurkish(spokenLine);
+      }
     });
 
     renderView();
